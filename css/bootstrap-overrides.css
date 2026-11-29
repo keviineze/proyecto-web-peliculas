@@ -52,6 +52,19 @@ main > div.row {
   --bs-btn-disabled-border-color: var(--color-primary);
 }
 
+#catalogo .btn-outline-secondary {
+  --bs-btn-color: var(--color-text-muted);
+  --bs-btn-border-color: var(--color-text-muted);
+  --bs-btn-hover-color: var(--color-background);
+  --bs-btn-hover-bg: var(--color-text-muted);
+  --bs-btn-hover-border-color: var(--color-text-muted);
+  --bs-btn-active-color: var(--color-background);
+  --bs-btn-active-bg: var(--color-text-muted);
+  --bs-btn-active-border-color: var(--color-text-muted);
+  --bs-btn-disabled-color: var(--color-text-muted);
+  --bs-btn-disabled-border-color: var(--color-text-muted);
+}
+
 #main-navbar {
   display: block;
   flex-direction: row;

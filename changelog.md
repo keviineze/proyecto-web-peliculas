@@ -6,6 +6,10 @@ Este archivo se actualiza con cada Pull Request para registrar avances y correcc
 
 ## [Unreleased]
 
+### Fixed
+
+- [fix/rc13-a-19] **Corregir endpoint de catálogo, accesibilidad y evidencia de revisión (RC13–RC19)** | PR [#129](https://github.com/keviineze/proyecto-web-peliculas/pull/129) | 109 specs PASS; Lighthouse desktop local: Accessibility 100, sin fallos de contraste ni ARIA prohibida. Publicación/retetest en GitHub Pages y notificación Slack/Campus pendientes; RC11 bloqueado por PR fuente inaccesibles.
+
 ## [Release Segundo Parcial] - 2026-11-27
 
 ### Added
@@ -27,6 +31,8 @@ Este archivo se actualiza con cada Pull Request para registrar avances y correcc
 - [fix/rc6-rendimiento-fetch] **fix(api): resolver RC6** | Issue [#126](https://github.com/keviineze/proyecto-web-peliculas/issues/126) | [PR #133](https://github.com/keviineze/proyecto-web-peliculas/pull/133) | `js/api/apiService.min.js`, Lighthouse móvil posterior y validación Jasmine documentados | @Davidsoria99 (Desarrollador JS Asíncrono)
 
 - [fix/rc5-10] **Correccion rc5-9-10** | Issue [#135](https://github.com/keviineze/proyecto-web-peliculas/issues/135) | [PR #134](https://github.com/keviineze/proyecto-web-peliculas/pull/134) | @GonzaloBarbano (Coordinador / DevOps)
+
+- [fix/rc13-a-19] **Correccion rc 13 a 19** | Issue [#137](https://github.com/keviineze/proyecto-web-peliculas/issues/137) | [PR #136](https://github.com/keviineze/proyecto-web-peliculas/pull/136) | @GonzaloBarbano (Coordinador / DevOps)
 
 ## [Release Cuarta Entrega] - 2026-11-22
 

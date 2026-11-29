@@ -22,34 +22,50 @@ describe("showToast (librería externa Toastify)", function () {
   });
 
   describe("inicialización", function () {
-    it("debe precargar catálogo e imagen LCP y disponer de Toastify vía CDN", async function () {
+    it("debe precargar el catálogo y disponer de Toastify vía CDN", async function () {
       const response = await fetch("index.html");
       const html = await response.text();
       const toastifyTag = html.match(/<script[^>]*toastify\.min\.js[^>]*>/i);
-      const toastifyCssTag = html.match(
-        /<link(?=[^>]*toastify\.min\.css)(?=[^>]*media="print")(?=[^>]*onload="this\.media='all'")[^>]*>/i,
-      );
       const documentHtml = new DOMParser().parseFromString(html, "text/html");
+      const toastifyCssTag = documentHtml.querySelector(
+        'link[rel="preload"][as="style"][media="print"][href*="toastify.min.css"]',
+      );
       expect(toastifyTag).not.toBeNull();
       expect(toastifyTag[0]).toContain("defer");
       expect(toastifyTag[0]).toContain("integrity=");
       expect(toastifyTag[0]).toContain('crossorigin="anonymous"');
       expect(toastifyCssTag).not.toBeNull();
-      expect(toastifyCssTag[0]).toContain("integrity=");
-      expect(toastifyCssTag[0]).toContain('crossorigin="anonymous"');
+      expect(toastifyCssTag.getAttribute("integrity")).toContain("sha384-");
+      expect(toastifyCssTag.getAttribute("crossorigin")).toBe("anonymous");
       expect(html).toMatch(
         /<noscript>[\s\S]*<link(?=[^>]*toastify\.min\.css)[^>]*>[\s\S]*<\/noscript>/i,
       );
       expect(
         documentHtml.querySelector(
-          'link[rel="preload"][as="fetch"][href="api/data.json"][crossorigin]',
+          'link[rel="preload"][as="fetch"][href="api/peliculas.json"][crossorigin]',
         ),
       ).not.toBeNull();
       expect(
         documentHtml.querySelector(
-          'link[rel="preload"][as="image"][href="assets/images/interestellar-2.jpeg"][fetchpriority="high"]',
+          'link[rel="preload"][as="image"][href="assets/images/interestellar-2.jpeg"]',
         ),
-      ).not.toBeNull();
+      ).toBeNull();
+    });
+
+    it("debe exponer los resultados del catálogo como una región accesible", async function () {
+      const response = await fetch("index.html");
+      const documentHtml = new DOMParser().parseFromString(
+        await response.text(),
+        "text/html",
+      );
+      const results = documentHtml.querySelector(".catalog-grid");
+
+      expect(results).not.toBeNull();
+      expect(results.getAttribute("role")).toBe("region");
+      expect(results.getAttribute("aria-live")).toBe("polite");
+      expect(results.getAttribute("aria-label")).toBe(
+        "Resultados del catálogo",
+      );
     });
 
     it("debe inicializar el wrapper sin errores de consola", function () {

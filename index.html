@@ -7,13 +7,7 @@
       name="description"
       content="Mini Letterboxd: catálogo y biblioteca personal de películas y series."
     />
-    <link rel="preload" href="api/data.json" as="fetch" crossorigin />
-    <link
-      rel="preload"
-      href="assets/images/interestellar-2.jpeg"
-      as="image"
-      fetchpriority="high"
-    />
+    <link rel="preload" href="api/peliculas.json" as="fetch" crossorigin />
     <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
     <title>Mini Letterboxd | Películas y series</title>
     <link
@@ -23,12 +17,15 @@
     <link
       rel="preload"
       as="style"
-      onload="this.onload=null;this.rel='stylesheet'"
+      onload="
+        this.onload = null;
+        this.rel = 'stylesheet';
+      "
       href="https://cdn.jsdelivr.net/npm/toastify-js@1.12.0/src/toastify.min.css"
       integrity="sha384-GSJP6bR4yv1SbLGhL+ntxb4LDi6RC5j8eM8OAh5lwPYdvj9cflIWJiFZdAFr2gyP"
       crossorigin="anonymous"
       media="print"
-      onload="this.media='all'"
+      onload="this.media = 'all'"
     />
     <noscript>
       <link
@@ -193,6 +190,7 @@
           <div id="catalog-status" class="catalog-status" hidden></div>
           <div
             class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3 catalog-grid"
+            role="region"
             aria-live="polite"
             aria-label="Resultados del catálogo"
           ></div>
