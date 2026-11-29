@@ -394,8 +394,13 @@ function renderFeaturedCarousel(contents) {
       const image = createElement("img", "featured-slide-image");
       image.src = content.getImage();
       image.alt = content.getImageAlt() || content.getTitle();
-      image.loading = "lazy";
+      image.width = 640;
+      image.height = 360;
+      image.loading = index === 0 ? "eager" : "lazy";
       image.decoding = "async";
+      if (index === 0) {
+        image.fetchPriority = "high";
+      }
 
       const caption = createElement("div", "featured-slide-caption");
       caption.append(
@@ -421,6 +426,8 @@ function createCatalogCard(content) {
   const image = createElement("img");
   image.src = content.getImage();
   image.alt = content.getImageAlt() || content.getTitle();
+  image.width = 640;
+  image.height = 400;
   image.loading = "lazy";
   image.decoding = "async";
 

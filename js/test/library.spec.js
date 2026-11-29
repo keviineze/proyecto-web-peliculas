@@ -22,15 +22,26 @@ describe("showToast (librería externa Toastify)", function () {
   });
 
   describe("inicialización", function () {
-    it("debe disponer de la librería Toastify cargada vía CDN en index.html", async function () {
+    it("debe precargar catálogo e imagen LCP y disponer de Toastify vía CDN", async function () {
       const response = await fetch("index.html");
       const html = await response.text();
       const toastifyTag = html.match(/<script[^>]*toastify\.min\.js[^>]*>/i);
+      const documentHtml = new DOMParser().parseFromString(html, "text/html");
       expect(toastifyTag).not.toBeNull();
       expect(toastifyTag[0]).toContain("defer");
       expect(toastifyTag[0]).toContain("integrity=");
       expect(toastifyTag[0]).toContain('crossorigin="anonymous"');
       expect(html).toContain("toastify.min.css");
+      expect(
+        documentHtml.querySelector(
+          'link[rel="preload"][as="fetch"][href="api/data.json"][crossorigin]',
+        ),
+      ).not.toBeNull();
+      expect(
+        documentHtml.querySelector(
+          'link[rel="preload"][as="image"][href="assets/images/interestellar-2.jpeg"][fetchpriority="high"]',
+        ),
+      ).not.toBeNull();
     });
 
     it("debe inicializar el wrapper sin errores de consola", function () {
