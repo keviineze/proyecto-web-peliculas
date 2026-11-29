@@ -79,13 +79,13 @@ Se utilizó la validación W3C para comprobar la estructura HTML y los archivos 
 
 # Test Cases
 
-| Test Case | Prueba | Herramienta | Momento 1 | Momento 2 | Estado |
-|---|---|---|---|---|---|
-| TC1 | Compatibilidad desktop | Playwright MCP | PASS | PASS | Completado |
-| TC2 | Responsive | Playwright MCP + viewport emulation | PASS | PASS* | Completado |
-| TC3 | Performance y carga | Playwright MCP + Performance API | PASS | PASS | Completado |
-| TC4 | Accesibilidad | Playwright MCP + axe-core | FAIL | PASS | Completado |
-| TC5 | HTML semántico y CSS | Playwright MCP + W3C | FAIL | PASS | Completado |
+| Test Case | Prueba                 | Herramienta                         | Momento 1 | Momento 2 | Estado     |
+| --------- | ---------------------- | ----------------------------------- | --------- | --------- | ---------- |
+| TC1       | Compatibilidad desktop | Playwright MCP                      | PASS      | PASS      | Completado |
+| TC2       | Responsive             | Playwright MCP + viewport emulation | PASS      | PASS\*    | Completado |
+| TC3       | Performance y carga    | Playwright MCP + Performance API    | PASS      | PASS      | Completado |
+| TC4       | Accesibilidad          | Playwright MCP + axe-core           | FAIL      | PASS      | Completado |
+| TC5       | HTML semántico y CSS   | Playwright MCP + W3C                | FAIL      | PASS      | Completado |
 
 \* El Momento 2 presentó inicialmente el Issue #31. Luego de la corrección integrada en `develop`, se realizó un retest específico y se verificó que el problema quedó corregido.
 
@@ -199,10 +199,10 @@ El problema de `responsive.css` fue posteriormente corregido por el equipo de de
 
 ## Issues generados — Momento 1
 
-| Issue | Test Case | Descripción | Estado |
-|---|---|---|---|
-| [#27](https://github.com/keviineze/proyecto-web-peliculas/issues/27) | TC4 | Violaciones de accesibilidad `link-in-text-block` en enlaces del catálogo | Corregido |
-| [#29](https://github.com/keviineze/proyecto-web-peliculas/issues/29) | TC5 | Contenido no perteneciente a CSS dentro de `responsive.css` | Corregido |
+| Issue                                                                | Test Case | Descripción                                                               | Estado    |
+| -------------------------------------------------------------------- | --------- | ------------------------------------------------------------------------- | --------- |
+| [#27](https://github.com/keviineze/proyecto-web-peliculas/issues/27) | TC4       | Violaciones de accesibilidad `link-in-text-block` en enlaces del catálogo | Corregido |
+| [#29](https://github.com/keviineze/proyecto-web-peliculas/issues/29) | TC5       | Contenido no perteneciente a CSS dentro de `responsive.css`               | Corregido |
 
 **Total de issues creados en Momento 1: 2**
 
@@ -324,9 +324,9 @@ El problema documentado anteriormente en el Issue #29 no volvió a presentarse d
 
 ## Issues generados — Momento 2
 
-| Issue | Test Case | Descripción | Estado |
-|---|---|---|---|
-| [#31](https://github.com/keviineze/proyecto-web-peliculas/issues/31) | TC2 | La tabla del catálogo queda parcialmente inaccesible en los viewports móviles | Corregido y verificado |
+| Issue                                                                | Test Case | Descripción                                                                   | Estado                 |
+| -------------------------------------------------------------------- | --------- | ----------------------------------------------------------------------------- | ---------------------- |
+| [#31](https://github.com/keviineze/proyecto-web-peliculas/issues/31) | TC2       | La tabla del catálogo queda parcialmente inaccesible en los viewports móviles | Corregido y verificado |
 
 **Total de issues creados en Momento 2: 1**
 
@@ -353,13 +353,13 @@ Ambos problemas fueron corregidos antes del merge a `develop`.
 
 # Resumen final de resultados
 
-| Test Case | Momento 1 | Momento 2 | Issues |
-|---|---|---|---|
-| TC1 | PASS | PASS | Ninguno |
-| TC2 | PASS | PASS* | #31 |
-| TC3 | PASS | PASS | Ninguno |
-| TC4 | FAIL | PASS | #27 |
-| TC5 | FAIL | PASS | #29 |
+| Test Case | Momento 1 | Momento 2 | Issues  |
+| --------- | --------- | --------- | ------- |
+| TC1       | PASS      | PASS      | Ninguno |
+| TC2       | PASS      | PASS\*    | #31     |
+| TC3       | PASS      | PASS      | Ninguno |
+| TC4       | FAIL      | PASS      | #27     |
+| TC5       | FAIL      | PASS      | #29     |
 
 \* El resultado inicial del Momento 2 fue FAIL debido al Issue #31. Luego de la corrección se realizó un retest y el resultado final fue PASS.
 
@@ -371,7 +371,7 @@ Ambos problemas fueron corregidos antes del merge a `develop`.
 
 **Issues corregidos antes del merge:** 2
 
-**Issues pendientes detectados después del merge:** 0 
+**Issues pendientes detectados después del merge:** 0
 
 **Issues corregidos y verificados después del merge:** 1
 
@@ -391,26 +391,27 @@ docs/04-testing/capturas/
 
 Los tres test cases del Segundo Parcial se ejecutaron con **Chrome DevTools → pestaña Lighthouse** (preset Mobile, categorías Performance, Accessibility, Best Practices y SEO) sobre los tres momentos de desarrollo definidos en la consigna. Umbrales mínimos: **≥95 en las cuatro categorías**.
 
-| Test Case | Momento | Estado auditado | URL | Fecha | Resultado |
-|---|---|---|---|---|---|
-| [TC11 — Baseline inicial](./test-case-11-lighthouse-baseline.md) | Antecedente antes de las features del parcial | GitHub Pages histórico (`release/cuarta-entrega`) | `https://keviineze.github.io/proyecto-web-peliculas/` | 2026-11-26 | Histórico mobile 72 / 96 / 100 / 100 |
-| [TC12 — Post-fetch](./test-case-12-lighthouse-post-fetch.md) | Antecedente tras PR #124 (fetch) | Servidor local, commit `0f8d075` | `http://localhost:8001/` | 2026-11-27 | Histórico mobile 72 / 96 / 100 / 100 |
-| [TC13 — Post-librería](./test-case-13-lighthouse-post-library.md) | Antecedente tras PR #125 (Toastify) | Servidor local, rama de testing | `http://localhost:8000/` | 2026-11-27 | Histórico mobile 70 / 96 / 100 / 100 |
-| Retest vigente RC22 (TC11–TC13) | Estado publicado final | GitHub Pages | `https://keviineze.github.io/proyecto-web-peliculas/` | 2026-11-29 | Mobile 95 / 100 / 100 / 100; Desktop 85 / 100 / 100 / 100 |
+| Test Case                                                         | Momento                                       | Estado auditado                                   | URL                                                   | Fecha      | Resultado                                                 |
+| ----------------------------------------------------------------- | --------------------------------------------- | ------------------------------------------------- | ----------------------------------------------------- | ---------- | --------------------------------------------------------- |
+| [TC11 — Baseline inicial](./test-case-11-lighthouse-baseline.md)  | Antecedente antes de las features del parcial | GitHub Pages histórico (`release/cuarta-entrega`) | `https://keviineze.github.io/proyecto-web-peliculas/` | 2026-11-26 | Histórico mobile 72 / 96 / 100 / 100                      |
+| [TC12 — Post-fetch](./test-case-12-lighthouse-post-fetch.md)      | Antecedente tras PR #124 (fetch)              | Servidor local, commit `0f8d075`                  | `http://localhost:8001/`                              | 2026-11-27 | Histórico mobile 72 / 96 / 100 / 100                      |
+| [TC13 — Post-librería](./test-case-13-lighthouse-post-library.md) | Antecedente tras PR #125 (Toastify)           | Servidor local, rama de testing                   | `http://localhost:8000/`                              | 2026-11-27 | Histórico mobile 70 / 96 / 100 / 100                      |
+| Retest vigente RC22 (TC11–TC13)                                   | Antecedente publicado                      | GitHub Pages                                      | `https://keviineze.github.io/proyecto-web-peliculas/` | 2026-11-29 | Histórico Mobile 95 / 100 / 100 / 100; Desktop 85 / 100 / 100 / 100 |
+| Retest corregido RC24                                              | Optimización final desktop                  | Servidor local reproducible                       | `http://127.0.0.1:8012/`                              | 2026-11-29 | Mobile 95 / 100 / 100 / 100; Desktop 95 / 100 / 100 / 100 |
 
-Los informes vigentes RC22 son reproducibles: [Mobile JSON](./rc22-pages-mobile.report.json), [Mobile HTML](./rc22-pages-mobile.report.html), [Desktop JSON](./rc22-pages-desktop.report.json) y [Desktop HTML](./rc22-pages-desktop.report.html). Las corridas históricas locales 72/72/70 se conservan únicamente como antecedente. El retest público registra Accessibility 100 en ambos perfiles; Performance cumple 95 en mobile pero permanece 85 en desktop, por debajo del umbral obligatorio ≥95.
+Los informes vigentes RC22 se conservan como evidencia histórica del despliegue previo. El retest corregido RC24 alcanzó Performance 95 y Accessibility 100 en ambos perfiles. Las corridas históricas locales 72/72/70 también se conservan únicamente como antecedente.
 
 ## Issues generadas por las auditorías
 
-| Issue | Test case | Descripción | Asignación | Estado |
-|---|---|---|---|---|
-| [#103](https://github.com/keviineze/proyecto-web-peliculas/issues/103) | TC11 | Optimizar tamaño y formato de imágenes para mejorar el LCP | @GonzaloBarbano | Cerrada el 2026-11-27 sin corrección verificable |
-| [#104](https://github.com/keviineze/proyecto-web-peliculas/issues/104) | TC11 / TC12 / TC13 | Corregir layout shifts (CLS 0.71 → 0.713) | @GonzaloBarbano | Cerrada el 2026-11-27, hallazgo persistente |
-| [#105](https://github.com/keviineze/proyecto-web-peliculas/issues/105) | TC11 / TC12 / TC13 | Eliminar render-blocking requests y reducir CSS/JS sin usar | @GonzaloBarbano | Cerrada el 2026-11-27, hallazgo persistente |
-| [#106](https://github.com/keviineze/proyecto-web-peliculas/issues/106) | TC11 / TC12 / TC13 | Corregir contraste insuficiente entre texto y fondo | @GonzaloBarbano | Cerrada el 2026-11-27, hallazgo persistente |
-| [#126](https://github.com/keviineze/proyecto-web-peliculas/issues/126) | TC12 | Reducir el JavaScript agregado por la integración de fetch (63 KiB por minificar, 97 KiB sin usar, 2 tareas largas) | @Davidsoria99 | Abierta |
-| [#127](https://github.com/keviineze/proyecto-web-peliculas/issues/127) | TC13 | Hacer no render-blocking el CSS de Toastify (render-blocking 980 → 1.130 ms) | @Davidsoria99 | Abierta |
-| [#102](https://github.com/keviineze/proyecto-web-peliculas/issues/102) | Tarea Tester QA/JS | Issue de trazabilidad del rol (TC11–TC13) | @keviineze | Reabierta el 2026-11-27 hasta el merge de la PR |
+| Issue                                                                  | Test case          | Descripción                                                                                                         | Asignación      | Estado                                           |
+| ---------------------------------------------------------------------- | ------------------ | ------------------------------------------------------------------------------------------------------------------- | --------------- | ------------------------------------------------ |
+| [#103](https://github.com/keviineze/proyecto-web-peliculas/issues/103) | TC11               | Optimizar tamaño y formato de imágenes para mejorar el LCP                                                          | @GonzaloBarbano | Cerrada el 2026-11-27 sin corrección verificable |
+| [#104](https://github.com/keviineze/proyecto-web-peliculas/issues/104) | TC11 / TC12 / TC13 | Corregir layout shifts (CLS 0.71 → 0.713)                                                                           | @GonzaloBarbano | Cerrada el 2026-11-27, hallazgo persistente      |
+| [#105](https://github.com/keviineze/proyecto-web-peliculas/issues/105) | TC11 / TC12 / TC13 | Eliminar render-blocking requests y reducir CSS/JS sin usar                                                         | @GonzaloBarbano | Cerrada el 2026-11-27, hallazgo persistente      |
+| [#106](https://github.com/keviineze/proyecto-web-peliculas/issues/106) | TC11 / TC12 / TC13 | Corregir contraste insuficiente entre texto y fondo                                                                 | @GonzaloBarbano | Cerrada el 2026-11-27, hallazgo persistente      |
+| [#126](https://github.com/keviineze/proyecto-web-peliculas/issues/126) | TC12               | Reducir el JavaScript agregado por la integración de fetch (63 KiB por minificar, 97 KiB sin usar, 2 tareas largas) | @Davidsoria99   | Abierta                                          |
+| [#127](https://github.com/keviineze/proyecto-web-peliculas/issues/127) | TC13               | Hacer no render-blocking el CSS de Toastify (render-blocking 980 → 1.130 ms)                                        | @Davidsoria99   | Abierta                                          |
+| [#102](https://github.com/keviineze/proyecto-web-peliculas/issues/102) | Tarea Tester QA/JS | Issue de trazabilidad del rol (TC11–TC13)                                                                           | @keviineze      | Reabierta el 2026-11-27 hasta el merge de la PR  |
 
 ## Evidencias
 

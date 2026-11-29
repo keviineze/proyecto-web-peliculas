@@ -61,6 +61,7 @@ Cobertura mínima exigida: inicialización, configuración, funcionalidad princi
 > Nota: depende de la librería elegida por el Desarrollador JS Librerías Externas (todavía no definida); se ajustará una vez integrada.
 
 #### 1.3 Actualización de suites existentes
+
 - Revisar `js/test/script.spec.js` si el DOM o los eventos cambian con la integración de fetch/librería.
 - Revisar `js/test/models.spec.js` si las clases POO son modificadas.
 - Mantener la cobertura actual: **66 specs PASS, 0 failures** (Jasmine 5.10.0) al cierre de la AO4.
@@ -69,16 +70,17 @@ Cobertura mínima exigida: inicialización, configuración, funcionalidad princi
 ### 2. Plan de auditorías Lighthouse
 
 **Umbrales mínimos definidos (consigna 4.3 y rubro):**
+
 - Performance ≥ 95
 - Accessibility ≥ 95
 - Best Practices ≥ 95
 - SEO ≥ 95
 
-| Test Case | Momento | Timing | Archivo |
-|---|---|---|---|
-| 11 | Baseline inicial | Ahora, antes de implementar nuevas funcionalidades | `docs/04-testing/test-case-11-lighthouse-baseline.md` |
-| 12 | Post-fetch | Después de mergear `feature/dev-async-fetch-api` en develop | `docs/04-testing/test-case-12-lighthouse-post-fetch.md` |
-| 13 | Post-librería | Después de mergear `feature/dev-libreria-externa-[nombre]` en develop | `docs/04-testing/test-case-13-lighthouse-post-library.md` |
+| Test Case | Momento          | Timing                                                                | Archivo                                                   |
+| --------- | ---------------- | --------------------------------------------------------------------- | --------------------------------------------------------- |
+| 11        | Baseline inicial | Ahora, antes de implementar nuevas funcionalidades                    | `docs/04-testing/test-case-11-lighthouse-baseline.md`     |
+| 12        | Post-fetch       | Después de mergear `feature/dev-async-fetch-api` en develop           | `docs/04-testing/test-case-12-lighthouse-post-fetch.md`   |
+| 13        | Post-librería    | Después de mergear `feature/dev-libreria-externa-[nombre]` en develop | `docs/04-testing/test-case-13-lighthouse-post-library.md` |
 
 - **URL testeada:** GitHub Pages del repositorio (verificar en Settings → Pages qué rama sirve).
 - **Herramienta:** Chrome → DevTools → panel Lighthouse → "Generar informe"; capturas en `docs/04-testing/screenshots/`.
@@ -112,6 +114,7 @@ Cobertura mínima exigida: inicialización, configuración, funcionalidad princi
 ## MOMENTO 2: AL CERRAR la tarea (evidencia)
 
 ### 1. Prompt exacto utilizado en Copilot Agent
+
 ```text
 Actuás como asistente de testing QA del proyecto Mini Letterboxd (Programación Web I — Segundo Parcial).
 Como contexto adjunto: js/api/apiService.js, js/utils/notifications.js, js/script.js, index.html,
@@ -143,12 +146,15 @@ completos, listos para pegar.
 > **Herramienta:** GitHub Copilot Agent Mode (asistente de IA) con los archivos fuente adjuntos como contexto, según lo planificado en el Momento 1 (sección 3). Salida revisada y ajustada manualmente (sección 4).
 
 ### 2. Resumen de resultados
+
 - **Tests:** **109 specs PASS / 0 specs FAIL** (Jasmine 5.10.0). Captura vigente: `js/test/capturas/captura-runner-109-specs.jpeg` si está disponible; si no, la evidencia vigente es el runner y `js/test/testing-doc.md`.
 - **Lighthouse histórico RC11:** TC11–TC13 comenzaron con Performance 72/72/70 y Accessibility 96. Estas mediciones se mantienen como evidencia histórica, no como estado final publicado.
-- **Lighthouse vigente RC22:** Mobile Performance 95, Accessibility 100, Best Practices 100, SEO 100. Desktop Performance 85, Accessibility 100, Best Practices 100, SEO 100. Informes: [`rc22-pages-mobile.report.json`](../04-testing/rc22-pages-mobile.report.json) y [`rc22-pages-desktop.report.json`](../04-testing/rc22-pages-desktop.report.json).
-- **Estado de cierre:** Accessibility cumple ≥95 en ambos perfiles. Performance móvil cumple ≥95; Performance desktop 85 sigue por debajo del umbral obligatorio ≥95 y el pendiente RC24 permanece abierto hasta nueva optimización/publicación.
+- **Lighthouse vigente RC22:** Mobile 95/100/100/100 y Desktop 85/100/100/100. Se conserva como evidencia publicada previa.
+- **Lighthouse corregido RC24:** Retest local desktop y mobile 95/100/100/100. La evidencia pública final se actualizará tras desplegar la rama corregida.
+- **Estado de cierre:** Los cuatro perfiles/categorías vigentes alcanzan ≥95; falta completar la rerun pública sobre GitHub Pages y reemplazar los informes históricos RC22.
 
 ### 3. Issues reportadas
+
 - **Cantidad:** 6 en total — 4 del baseline (TC11) + 2 nuevas de las auditorías post-integración (TC12/TC13).
 - **Asignación y estado:**
   - [#103](https://github.com/keviineze/proyecto-web-peliculas/issues/103) → @GonzaloBarbano (imágenes/LCP) — cerrada el 2026-11-27 sin corrección verificable.
@@ -158,9 +164,10 @@ completos, listos para pegar.
   - [#126](https://github.com/keviineze/proyecto-web-peliculas/issues/126) → @Davidsoria99 — JS agregado por fetch (63 KiB por minificar, 97 KiB sin usar, 2 tareas largas) — TC12.
   - [#127](https://github.com/keviineze/proyecto-web-peliculas/issues/127) → @Davidsoria99 — CSS de Toastify en render-blocking (+150 ms) — TC13.
 - La issue de tarea [#102](https://github.com/keviineze/proyecto-web-peliculas/issues/102) fue reabierta el 2026-11-27 con comentario de trazabilidad (cerrada prematuramente por @GonzaloBarbano el mismo día).
-- Las cuatro issues del baseline fueron cerradas por @GonzaloBarbano con motivo *"completed"* sin comentarios; se solicita reapertura o justificación ante el Coordinador/DevOps (documentado en TC11, TC12 y TC13).
+- Las cuatro issues del baseline fueron cerradas por @GonzaloBarbano con motivo _"completed"_ sin comentarios; se solicita reapertura o justificación ante el Coordinador/DevOps (documentado en TC11, TC12 y TC13).
 
 ### 4. Ajustes manuales sobre tests generados por IA
+
 - **Adaptación a la implementación real:** los nombres del ejemplo de la consigna (`ApiService.fetchData()`, `DataProcessor.mapData()`) se sustituyeron por los métodos reales de David (`fetchCatalog()`, `processCollection()`, `filterByCategory()`, `calculateStats()`).
 - **Mensajes de error:** se reemplazó el `expect(...).toContain('HTTP error')` del ejemplo por los mensajes reales en español (`No se pudo cargar el catálogo (404).`, `No se pudo conectar con el servidor del catálogo.`), verificados contra `js/api/apiService.js`.
 - **Mock de fetch:** se implementó con `spyOn(window, "fetch").and.resolveTo(...)` / `.and.rejectWith(...)` sobre una respuesta simulada `{ ok, status, json }` en lugar de instanciar `Response`, para no depender de APIs del navegador.
@@ -173,14 +180,16 @@ completos, listos para pegar.
 ---
 
 ## Coordinación
+
 - Con el **Desarrollador JS Asíncrono (Fetch & APIs):** definir los casos de test de `fetch` y validar la integración con el DOM.
 - Con el **Desarrollador JS Librerías Externas:** validar inicialización, configuración y los dos puntos de integración.
 - Con el **Coordinador/DevOps:** priorizar correcciones críticas y revisar la PR.
 
 ## Decisiones de trazabilidad
+
 1. **Ruta de los nuevos test cases:** la consigna (sección 4.3 y rubro) los nombra como `/docs/03-testing/...`, pero la estructura de carpetas del parcial (sección 5.1) los ubica en `04-testing/` y el repositorio ya posee `docs/04-testing/` con `test-case-1..10`, `testing-doc.md` y `capturas/`. Se decidió ubicarlos en **`docs/04-testing/`** para mantener la estructura existente y los enlaces entre documentos. Queda constancia de la decisión (pendiente de confirmación docente).
 2. **Umbrales de Lighthouse:** se adoptan **≥95** en las cuatro categorías según la sección 4.3 y el rubro, por sobre los valores de ejemplo de la plantilla (≥80 / ≥90 / ≥85 / ≥80).
 3. **Base de la rama:** `develop` aún no tenía el backport de la Actividad Obligatoria N°4 al momento de crear la rama, por lo que `feature/tester-qa-js-testing-suite` se creó desde `origin/release/cuarta-entrega`. **Resuelto:** se ejecutó `git merge origin/develop` sobre la rama feature (commit `d7486c0`, sin conflictos), integrando las PR #124 (fetch) y #125 (librería) antes de subir los cambios, según indica la consigna.
 4. **Baseline (TC11):** al no existir todavía `develop` actualizado, se audita el estado actual publicado en GitHub Pages (rama `release/cuarta-entrega`) y se deja constancia en el test case.
-5. **URL de las auditorías post-integración (TC12/TC13):** GitHub Pages sigue publicando `release/cuarta-entrega` (sin las features del parcial), por lo que TC12 y TC13 se corrieron contra un servidor local: `http://localhost:8001/` con el estado exacto del merge de la PR #124 (commit `0f8d075`) y `http://localhost:8000/` con la rama feature ya mergeada con `develop`. Se mantuvieron idénticos máquina, Chrome 158, preset Mobile, versión de Lighthouse y red; solo cambia el origen de servicio. El caveat de *cache lifetimes* en `localhost` está documentado en ambos test cases.
+5. **URL de las auditorías post-integración (TC12/TC13):** GitHub Pages sigue publicando `release/cuarta-entrega` (sin las features del parcial), por lo que TC12 y TC13 se corrieron contra un servidor local: `http://localhost:8001/` con el estado exacto del merge de la PR #124 (commit `0f8d075`) y `http://localhost:8000/` con la rama feature ya mergeada con `develop`. Se mantuvieron idénticos máquina, Chrome 158, preset Mobile, versión de Lighthouse y red; solo cambia el origen de servicio. El caveat de _cache lifetimes_ en `localhost` está documentado en ambos test cases.
 6. **Asignación de issues:** al no contemplar el Segundo Parcial un rol de Frontend/CSS, las issues de hallazgos de UI/rendimiento se asignan a @GonzaloBarbano (Coordinador/DevOps) o a @Davidsoria99 según el rol responsable del cambio que originó el hallazgo (fetch o librería).
