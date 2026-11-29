@@ -26,6 +26,8 @@ Este archivo se actualiza con cada Pull Request para registrar avances y correcc
 
 - [fix/rc6-rendimiento-fetch] **fix(api): resolver RC6** | Issue [#126](https://github.com/keviineze/proyecto-web-peliculas/issues/126) | [PR #133](https://github.com/keviineze/proyecto-web-peliculas/pull/133) | `js/api/apiService.min.js`, Lighthouse móvil posterior y validación Jasmine documentados | @Davidsoria99 (Desarrollador JS Asíncrono)
 
+- [fix/rc5-10] **Correccion rc5-9-10** | Issue [#135](https://github.com/keviineze/proyecto-web-peliculas/issues/135) | [PR #134](https://github.com/keviineze/proyecto-web-peliculas/pull/134) | @GonzaloBarbano (Coordinador / DevOps)
+
 ## [Release Cuarta Entrega] - 2026-11-22
 
 ### Added
