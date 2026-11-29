@@ -101,7 +101,7 @@ Se repitió Lighthouse directamente sobre la URL final publicada en GitHub Pages
 - **Herramientas:** Lighthouse 12.8.2, Chrome Headless 158.
 - **Mobile:** Performance 95, Accessibility 100, Best Practices 100, SEO 100.
 - **Desktop:** Performance 85, Accessibility 100, Best Practices 100, SEO 100.
-- **Umbral obligatorio:** Accessibility ≥95 cumple en ambos perfiles; el desktop pasó de 92 a 100.
+- **Umbral obligatorio:** RC22 histórico registra Desktop 85. El retest corregido RC24 alcanzó localmente 95 en Desktop y Mobile, con Accessibility/Best Practices/SEO en 100 en ambos perfiles.
 - **Verificaciones:** no quedan elementos con contraste fallido ni `aria-prohibited-attr` fallidos.
 
 Informes públicos reproducibles del retest:

@@ -30,6 +30,8 @@ Este archivo se actualiza con cada Pull Request para registrar avances y correcc
 
 - [fix/rc20-a-23] **Correcciones RC20, RC22 y RC23: revisión IA, Lighthouse publicado y limpieza de changelog** | Issue [#139](https://github.com/keviineze/proyecto-web-peliculas/issues/139) | [PR #138](https://github.com/keviineze/proyecto-web-peliculas/pull/138) | @GonzaloBarbano (Coordinador / DevOps)
 
+- [fix/rc24-a-27] **Correcciones RC24-RC27: Lighthouse desktop, sincronización documental y conteo QA** | Issue [#141](https://github.com/keviineze/proyecto-web-peliculas/issues/141) | PR `fix/rc24-a-27` | @GonzaloBarbano (Coordinador / DevOps)
+
 ## [Release Cuarta Entrega] - 2026-11-22
 
 ### Added
