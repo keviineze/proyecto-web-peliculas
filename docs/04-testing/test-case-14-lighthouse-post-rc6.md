@@ -37,23 +37,27 @@
 - Se verificó una reducción de 58,5% sobre el tamaño fuente.
 - Lighthouse posterior registra Performance 95/100, Accessibility 96/100, Best Practices 100/100 y SEO 100/100; los cuatro umbrales definidos quedan cumplidos.
 
-## Retest final publicado en GitHub Pages
+## Retest final publicado en GitHub Pages — RC22
 
 El 29/11/2026 se repitió Lighthouse directamente sobre `https://keviineze.github.io/proyecto-web-peliculas/`:
 
 | Perfil  | Performance | Accessibility | Best Practices | SEO |  CLS |
 | ------- | ----------: | ------------: | -------------: | --: | ---: |
-| Mobile  |          98 |            96 |            100 | 100 | 0.01 |
-| Desktop |         100 |            92 |             96 | 100 | 0.01 |
+| Mobile  |          95 |           100 |            100 | 100 | 0.01 |
+| Desktop |          85 |           100 |            100 | 100 | 0.01 |
 
 Informes reproducibles:
 
-- [Mobile HTML](./rc9-pages-mobile.report.html)
-- [Mobile JSON](./rc9-pages-mobile.report.json)
-- [Desktop HTML](./rc9-pages-desktop.report.html)
-- [Desktop JSON](./rc9-pages-desktop.report.json)
+- [Mobile HTML](./rc22-pages-mobile.report.html)
+- [Mobile JSON](./rc22-pages-mobile.report.json)
+- [Desktop HTML](./rc22-pages-desktop.report.html)
+- [Desktop JSON](./rc22-pages-desktop.report.json)
 
-La medición PageSpeed desktop aportada durante el Code Review registró 75/100 como medición previa. El retest final registra 100/100, por lo que el hallazgo queda resuelto sobre el despliegue público.
+El resultado público reemplaza cualquier medición publicada anterior: desktop alcanza Accessibility 100 y supera el umbral obligatorio ≥95. El retest local también alcanzó 100, pero la evidencia principal es el informe publicado sobre GitHub Pages.
+
+## Cierre documentado de la issue #106
+
+La [issue #106](https://github.com/keviineze/proyecto-web-peliculas/issues/106) queda cerrada con esta evidencia: ambos perfiles publicados alcanzan Accessibility 100 y los informes no incluyen hallazgos fallidos de contraste ni atributos ARIA prohibidos. Jasmine sigue verificando 109 specs, 0 fallos. No se considera suficiente un resultado local; el requisito quedó demostrado sobre la URL pública versionada.
 
 ## Retest local de accesibilidad posterior a RC14–RC19
 
