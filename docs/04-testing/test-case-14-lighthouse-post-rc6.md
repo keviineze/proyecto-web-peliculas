@@ -36,3 +36,21 @@
 - Se agregó `js/api/apiService.min.js` y la aplicación lo carga desde `js/script.js`.
 - Se verificó una reducción de 58,5% sobre el tamaño fuente.
 - Lighthouse posterior registra Performance 95/100, Accessibility 96/100, Best Practices 100/100 y SEO 100/100; los cuatro umbrales definidos quedan cumplidos.
+
+## Retest final publicado en GitHub Pages
+
+El 29/11/2026 se repitió Lighthouse directamente sobre `https://keviineze.github.io/proyecto-web-peliculas/`:
+
+| Perfil  | Performance | Accessibility | Best Practices | SEO |  CLS |
+| ------- | ----------: | ------------: | -------------: | --: | ---: |
+| Mobile  |          98 |            96 |            100 | 100 | 0.01 |
+| Desktop |         100 |            92 |             96 | 100 | 0.01 |
+
+Informes reproducibles:
+
+- [Mobile HTML](./rc9-pages-mobile.report.html)
+- [Mobile JSON](./rc9-pages-mobile.report.json)
+- [Desktop HTML](./rc9-pages-desktop.report.html)
+- [Desktop JSON](./rc9-pages-desktop.report.json)
+
+La medición PageSpeed desktop aportada durante el Code Review registró 75/100 como medición previa. El retest final registra 100/100, por lo que el hallazgo queda resuelto sobre el despliegue público.
