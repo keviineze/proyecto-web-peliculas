@@ -22,13 +22,13 @@ Migrar el proyecto de un simulador basado en consola a una aplicación web inter
 
 ## 👥 Integrantes del grupo
 
-| Nombre completo | N.º de matrícula | Usuario de GitHub                                    | Rol en esta entrega                                                            |
-| --------------- | ---------------: | ---------------------------------------------------- | ------------------------------------------------------------------------------ |
-| David Soria     |           153203 | [@Davidsoria99](https://github.com/Davidsoria99)     | Coordinador / DevOps + Tester QA + Desarrollador JS Storage                                         |
-| Kevin Sosa  |           154080 | [@keviineze](https://github.com/keviineze) | Desarrollador JS POO                                           |
-| Gonzalo Barbano      |           152127 | [@GonzaloBarbano](https://github.com/GonzaloBarbano)           | Desarrollador JS Eventos + DOM                                    |
+| Nombre completo | N.º de matrícula | Usuario de GitHub                                    | Rol en esta entrega                                              |
+| --------------- | ---------------: | ---------------------------------------------------- | ---------------------------------------------------------------- |
+| David Soria     |           153203 | [@Davidsoria99](https://github.com/Davidsoria99)     | Desarrollador JS Asíncrono + Desarrollador JS Librerías Externas |
+| Kevin Sosa      |           154080 | [@keviineze](https://github.com/keviineze)           | Tester QA / JS                                                   |
+| Gonzalo Barbano |           152127 | [@GonzaloBarbano](https://github.com/GonzaloBarbano) | Coordinador / DevOps                                             |
 
-Los roles de la cuarta entrega se asignan según la consigna de la Actividad Obligatoria N° 4. En grupos de tres integrantes, el Coordinador / DevOps asume también las tareas de Tester QA y Desarrollador JS Storage, manteniendo una rama `feature/` separada para cada rol.
+Los roles corresponden al Segundo Parcial. David Soria asumió dos roles: Fetch & APIs y Librerías Externas. Kevin Sosa realizó las suites Jasmine y las auditorías Lighthouse. Gonzalo Barbano coordinó el repositorio, las releases y la gestión de las correcciones Code Review.
 
 ## Objetivo
 
@@ -60,10 +60,13 @@ Esta entrega toma esa estructura como base y agrega la capa visual y el control 
 - QA automatizado con Playwright MCP y registro de bugs mediante GitHub MCP.
 
 ### Tercera entrega
+
 - Esta entrega integró la lógica de negocio principal con JavaScript puro mediante `prompt()` y `alert()`, modeló cuatro flujos mediante diagramas de actividades UML y validó la lógica con pruebas automatizadas en Jasmine.
 
 ### Cuarta entrega
+
 Esta entrega transforma el proyecto en una aplicación interactiva. Se estructura en cuatro pilares principales:
+
 - **Manipulación del DOM y Eventos:** Interfaz responsiva que reacciona a las acciones del usuario sin bloqueos.
 - **Programación Orientada a Objetos (POO):** Lógica de negocio encapsulada en clases dentro de `js/models/`.
 - **Storage API:** Almacenamiento persistente y de sesión mediante una capa de abstracción en `js/utils/storage.js`.
@@ -75,6 +78,7 @@ El archivo [`plan.md`](plan.md) es la especificación maestra del proyecto.
 Para la cuarta entrega se utilizan los archivos de `docs/03-specs/actividad-obligatoria-4/`.
 
 Los specs previstos para la cuarta entrega son:
+
 - `docs/03-specs/actividad-obligatoria-4/spec-devops.md`
 - `docs/03-specs/actividad-obligatoria-4/spec-tester-qa.md`
 - `docs/03-specs/actividad-obligatoria-4/spec-dev-poo.md`
@@ -148,7 +152,37 @@ El proyecto puede ejecutarse localmente mediante Live Preview en VS Code y valid
 - [Documentación de Storage](docs/06-storage/storage-doc.md)
 - [Documentación de testing con Jasmine](js/test/testing-doc.md)
 
-
 ## Estado del proyecto
 
 La Cuarta Entrega se encuentra completa e integrada en la rama `release/cuarta-entrega`. La aplicación cuenta con arquitectura POO (`js/models/`), persistencia en `localStorage`/`sessionStorage` (`js/utils/storage.js`), interfaz interactiva sin `prompt()`/`alert()` (`js/script.js`) y suite automatizada en Jasmine con **66 specs, 0 failures (100% PASS)**.
+
+## 🎯 Estado del Segundo Parcial
+
+El Segundo Parcial está integrado en la rama `release/segundo-parcial`. La aplicación consume el catálogo desde `api/peliculas.json` mediante `js/api/apiService.js`, incorpora estados de carga/éxito/error, integra Toastify-js y conserva la arquitectura POO y Storage desarrollada en entregas anteriores.
+
+### Rutas normativas
+
+- Catálogo de producción: [`api/peliculas.json`](api/peliculas.json)
+- Servicio asíncrono: [`js/api/apiService.js`](js/api/apiService.js)
+- Artefacto optimizado: [`js/api/apiService.min.js`](js/api/apiService.min.js)
+- Controlador de interfaz: [`js/script.js`](js/script.js)
+- Suites Jasmine: [`js/test/api.spec.js`](js/test/api.spec.js), [`js/test/library.spec.js`](js/test/library.spec.js) y [`js/test/test-runner.html`](js/test/test-runner.html)
+- Auditorías Lighthouse: [`docs/04-testing/test-case-11-lighthouse-baseline.md`](docs/04-testing/test-case-11-lighthouse-baseline.md), [`docs/04-testing/test-case-12-lighthouse-post-fetch.md`](docs/04-testing/test-case-12-lighthouse-post-fetch.md) y [`docs/04-testing/test-case-13-lighthouse-post-library.md`](docs/04-testing/test-case-13-lighthouse-post-library.md)
+- Retest posterior a RC6: [`docs/04-testing/test-case-14-lighthouse-post-rc6.md`](docs/04-testing/test-case-14-lighthouse-post-rc6.md)
+- Despliegue público: [GitHub Pages](https://keviineze.github.io/proyecto-web-peliculas/)
+
+### Especificaciones del Segundo Parcial
+
+- [Plan maestro](plan.md)
+- [Spec Coordinador / DevOps](docs/03-specs/segundo-parcial/spec-coord-devops-segundo-parcial.md)
+- [Spec Desarrollador JS Asíncrono](docs/03-specs/segundo-parcial/spec-dev-async-fetch.md)
+- [Spec Desarrollador JS Librerías Externas](docs/03-specs/segundo-parcial/spec-dev-libreria-externa.md)
+- [Spec Tester QA/JS](docs/03-specs/segundo-parcial/spec-tester-qa-segundo-parcial.md)
+
+### Validación del Segundo Parcial
+
+- Jasmine: 109 specs PASS / 0 FAIL (ejecución local 2026-11-29).
+- Lighthouse final móvil sobre GitHub Pages: 95 Performance, 100 Accessibility, 100 Best Practices y 100 SEO. [Informe JSON RC22](docs/04-testing/rc22-pages-mobile.report.json) · [Informe HTML RC22](docs/04-testing/rc22-pages-mobile.report.html).
+- Lighthouse final desktop sobre GitHub Pages: 85 Performance, 100 Accessibility, 100 Best Practices y 100 SEO. [Informe JSON RC22](docs/04-testing/rc22-pages-desktop.report.json) · [Informe HTML RC22](docs/04-testing/rc22-pages-desktop.report.html).
+- El retest público vigente fue publicado el 2026-11-29 sobre `https://keviineze.github.io/proyecto-web-peliculas/` y queda registrado en TC11–TC14.
+- La medición desktop continúa debajo del umbral obligatorio ≥95 de Performance y permanece documentada como pendiente de cierre de rendimiento; Accessibility 100 ya cumple el umbral en ambos perfiles.

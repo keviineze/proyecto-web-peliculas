@@ -1,4 +1,4 @@
-import "../script.js";
+import { initializeApp } from "../script.js";
 import { StorageAPI } from "../utils/storage.js";
 import { ListExport } from "../utils/listExport.js";
 import { Content } from "../models/Content.js";
@@ -6,6 +6,52 @@ import { Content } from "../models/Content.js";
 const LIBRARY_STORAGE_KEY = "mlb:biblioteca:listaPersonal";
 
 StorageAPI.eliminar(LIBRARY_STORAGE_KEY);
+
+initializeApp({
+  loadCatalog: async () => [
+    {
+      id: "interstellar",
+      title: "Interstellar",
+      type: "Película",
+      year: 2014,
+      genres: ["Ciencia ficción"],
+      initialStatus: "pending",
+      description:
+        "Un grupo de exploradores busca un nuevo hogar para la humanidad más allá de las estrellas.",
+      extra: "Duración: 169 minutos",
+      image: "assets/images/interestellar-2.jpeg",
+      imageAlt: "Paisaje montañoso de la película Interstellar",
+    },
+    {
+      id: "el-viaje-de-chihiro",
+      title: "El viaje de Chihiro",
+      type: "Película",
+      year: 2001,
+      genres: ["Animación y fantasía"],
+      initialStatus: "watched",
+      description:
+        "Chihiro entra en un mundo de espíritus y debe encontrar el valor para recuperar a sus padres.",
+      extra: "Duración: 125 minutos",
+      image: "assets/images/chihiro.jpeg",
+      imageAlt:
+        "Chihiro frente a los edificios iluminados del mundo de los espíritus",
+    },
+    {
+      id: "dark",
+      title: "Dark",
+      type: "Serie",
+      year: 2017,
+      genres: ["Misterio y ciencia ficción"],
+      initialStatus: "pending",
+      description:
+        "Cuatro familias buscan respuestas cuando la desaparición de un niño revela un misterio temporal.",
+      extra: "Temporadas: 3",
+      image: "assets/images/dark.jpeg",
+      imageAlt:
+        "Paisaje de una ciudad nocturna para representar una serie de misterio",
+    },
+  ],
+});
 
 function dispatch(element, type) {
   element.dispatchEvent(new Event(type, { bubbles: true }));
@@ -46,6 +92,39 @@ describe("Interfaz de catálogo y biblioteca", function () {
     expect(document.getElementById("search-feedback").textContent).toBe(
       "Mostrando todo el catálogo.",
     );
+  });
+
+  it("prioriza la imagen LCP y difiere las imágenes fuera del primer pantallazo", function () {
+    const carouselImages = document.querySelectorAll(
+      "#featured-carousel .featured-slide-image",
+    );
+    const catalogImages = document.querySelectorAll(".catalog-card img");
+
+    expect(carouselImages[0].getAttribute("fetchpriority")).toBe("high");
+    expect(carouselImages[0].loading).toBe("eager");
+    expect(carouselImages[0].decoding).toBe("async");
+    expect(carouselImages[0].width).toBe(640);
+    expect(carouselImages[0].height).toBe(360);
+
+    expect(carouselImages[1].loading).toBe("lazy");
+    expect(carouselImages[1].decoding).toBe("async");
+    expect(catalogImages[0].loading).toBe("lazy");
+    expect(catalogImages[0].decoding).toBe("async");
+    expect(catalogImages[0].width).toBe(640);
+    expect(catalogImages[0].height).toBe(400);
+  });
+
+  it("genera las opciones únicas de tipo y género ordenadas desde el catálogo", function () {
+    const options = [...document.getElementById("search-filter").options];
+
+    expect(options.map((option) => option.value)).toEqual([
+      "",
+      "Animación y fantasía",
+      "Ciencia ficción",
+      "Misterio y ciencia ficción",
+      "Película",
+      "Serie",
+    ]);
   });
 
   it("actualiza los resultados al buscar y filtrar desde el formulario", function () {
@@ -109,6 +188,17 @@ describe("Interfaz de catálogo y biblioteca", function () {
     const restoredButton = getFavoriteButton("interstellar");
     expect(restoredButton.getAttribute("aria-pressed")).toBe("false");
     expect(restoredButton.textContent).toBe("Agregar a Mi Lista");
+  });
+
+  it("notifica explícitamente al agregar y quitar títulos de Favoritos", function () {
+    const button = getFavoriteButton("interstellar");
+    const feedback = document.getElementById("library-feedback");
+
+    button.click();
+    expect(feedback.textContent).toBe("Interstellar se agregó a Favoritos.");
+
+    getFavoriteButton("interstellar").click();
+    expect(feedback.textContent).toBe("Interstellar se quitó de Favoritos.");
   });
 
   it("filtra Mi Lista y muestra explícitamente los contenidos favoritos", function () {

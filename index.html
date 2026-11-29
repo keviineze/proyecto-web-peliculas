@@ -7,16 +7,38 @@
       name="description"
       content="Mini Letterboxd: catálogo y biblioteca personal de películas y series."
     />
+    <link rel="preload" href="api/peliculas.json" as="fetch" crossorigin />
+    <link
+      rel="preload"
+      href="assets/images/interestellar-2.webp"
+      as="image"
+      type="image/webp"
+      fetchpriority="high"
+    />
     <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
     <title>Mini Letterboxd | Películas y series</title>
     <link
-      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
-      rel="stylesheet"
+      rel="preload"
+      as="style"
+      href="https://cdn.jsdelivr.net/npm/toastify-js@1.12.0/src/toastify.min.css"
+      integrity="sha384-GSJP6bR4yv1SbLGhL+ntxb4LDi6RC5j8eM8OAh5lwPYdvj9cflIWJiFZdAFr2gyP"
+      crossorigin="anonymous"
+      media="print"
+      onload="this.media = 'all'"
     />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/toastify-js@1.12.0/src/toastify.min.css"
+        integrity="sha384-GSJP6bR4yv1SbLGhL+ntxb4LDi6RC5j8eM8OAh5lwPYdvj9cflIWJiFZdAFr2gyP"
+        crossorigin="anonymous"
+      />
+    </noscript>
     <link rel="stylesheet" href="css/styles.css" />
     <link rel="stylesheet" href="css/components.css" />
     <link rel="stylesheet" href="css/responsive.css" />
     <link rel="stylesheet" href="css/bootstrap-overrides.css" />
+    <link rel="stylesheet" href="css/bootstrap-compatible.css" />
   </head>
   <body>
     <header id="main-navbar" class="navbar navbar-expand-lg navbar-dark">
@@ -111,13 +133,17 @@
 
           <section id="lista-pendientes" aria-labelledby="titulo-pendientes">
             <h3 id="titulo-pendientes">Pendientes</h3>
-            <div id="pending-items" class="library-list"></div>
+            <div id="pending-items" class="library-list">
+              <article class="library-entry skeleton-entry" aria-hidden="true"></article>
+            </div>
             <p id="pending-empty" hidden>No hay contenidos pendientes.</p>
           </section>
 
           <section id="lista-vistas" aria-labelledby="titulo-vistas">
             <h3 id="titulo-vistas">Vistas</h3>
-            <div id="watched-items" class="library-list"></div>
+            <div id="watched-items" class="library-list">
+              <article class="library-entry skeleton-entry" aria-hidden="true"></article>
+            </div>
             <p id="watched-empty" hidden>No hay contenidos vistos.</p>
           </section>
         </aside>
@@ -153,13 +179,6 @@
                 aria-invalid="false"
               >
                 <option value="">Todos</option>
-                <option value="Película">Película</option>
-                <option value="Serie">Serie</option>
-                <option value="Ciencia ficción">Ciencia ficción</option>
-                <option value="Animación y fantasía">
-                  Animación y fantasía
-                </option>
-                <option value="Misterio">Misterio</option>
               </select>
             </div>
             <button type="submit">Buscar</button>
@@ -172,11 +191,50 @@
             </button>
           </form>
           <p id="search-feedback" role="status" aria-live="polite" hidden></p>
+          <div id="catalog-status" class="catalog-status" hidden></div>
           <div
             class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3 catalog-grid"
+            role="region"
             aria-live="polite"
             aria-label="Resultados del catálogo"
-          ></div>
+          >
+            <div class="col">
+              <article
+                class="h-100 catalog-card skeleton-card"
+                aria-hidden="true"
+              ></article>
+            </div>
+            <div class="col">
+              <article
+                class="h-100 catalog-card skeleton-card"
+                aria-hidden="true"
+              ></article>
+            </div>
+            <div class="col">
+              <article
+                class="h-100 catalog-card skeleton-card"
+                aria-hidden="true"
+              ></article>
+            </div>
+            <div class="col">
+              <article
+                class="h-100 catalog-card skeleton-card"
+                aria-hidden="true"
+              ></article>
+            </div>
+            <div class="col">
+              <article
+                class="h-100 catalog-card skeleton-card"
+                aria-hidden="true"
+              ></article>
+            </div>
+            <div class="col">
+              <article
+                class="h-100 catalog-card skeleton-card"
+                aria-hidden="true"
+              ></article>
+            </div>
+          </div>
         </section>
       </div>
 
@@ -216,7 +274,10 @@
             Por ver
           </button>
         </nav>
-        <div id="my-list-items" class="my-list-items" aria-live="polite"></div>
+        <div id="my-list-items" class="my-list-items" aria-live="polite">
+          <article class="my-list-entry skeleton-entry" aria-hidden="true"></article>
+          <article class="my-list-entry skeleton-entry" aria-hidden="true"></article>
+        </div>
         <p id="my-list-empty" hidden>No hay contenidos para este filtro.</p>
       </section>
     </main>
@@ -274,6 +335,12 @@
       </div>
     </footer>
 
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/toastify-js@1.12.0/src/toastify.min.js"
+      integrity="sha384-HV48j9xMNfX80v1dhiML90VeD4a38xrehnBK+dNSSe8P4fija/zP36u52q7TpB6O"
+      crossorigin="anonymous"
+    ></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
     <script type="module" src="js/script.js"></script>
   </body>
