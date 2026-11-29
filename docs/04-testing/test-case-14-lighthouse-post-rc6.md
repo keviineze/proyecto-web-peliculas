@@ -10,12 +10,12 @@
 
 ## Resultados obtenidos
 
-| Categoría      | Resultado | Umbral | Estado    |
-| -------------- | --------: | -----: | --------- |
-| Performance    |        95 |    ≥95 | Cumple    |
-| Accessibility  |        96 |    ≥95 | Cumple    |
-| Best Practices |       100 |    ≥95 | Cumple    |
-| SEO            |       100 |    ≥95 | Cumple    |
+| Categoría      | Resultado | Umbral | Estado |
+| -------------- | --------: | -----: | ------ |
+| Performance    |        95 |    ≥95 | Cumple |
+| Accessibility  |        96 |    ≥95 | Cumple |
+| Best Practices |       100 |    ≥95 | Cumple |
+| SEO            |       100 |    ≥95 | Cumple |
 
 | Métrica     | Valor |
 | ----------- | ----: |
