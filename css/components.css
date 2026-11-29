@@ -12,10 +12,12 @@ article {
 
 article img {
   width: 100%;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
+  aspect-ratio: 2 / 3;
+  object-fit: contain;
+  object-position: center;
   margin-bottom: var(--space-2);
   border-radius: var(--radius-control);
+  background: var(--color-background);
 }
 
 aside article img {

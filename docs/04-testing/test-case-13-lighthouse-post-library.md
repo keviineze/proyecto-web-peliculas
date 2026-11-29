@@ -139,7 +139,7 @@ Metodología unificada para las tres corridas del parcial:
 2. **Prioridad 2 — Render-blocking (issues #105 y la nueva del TC13):** cargar el CSS de Toastify de forma no bloqueante (`preload` + `media="print" onload` o inline del CSS crítico) recupera buena parte de los 1.130 ms.
 3. **Prioridad 3 — Contraste de texto/fondo (issue #106):** único fallo de Accessibility en los tres estados.
 4. **Prioridad 4 — JS sin minificar (63 KiB) y tareas largas (4):** minificar `apiService.js` y revisar el orden de scripts.
-5. Caché de `api/data.json` y assets en Pages (issue #105), condición necesaria para medir cache lifetimes en condiciones reales.
+5. Caché de `api/peliculas.json` y assets en Pages (issue #105), condición necesaria para medir cache lifetimes en condiciones reales.
 
 ## Issues Generadas
 - [#127] Hacer no render-blocking el CSS de Toastify (render-blocking 980 → 1.130 ms tras integrar la librería) → @Davidsoria99 (Desarrollador JS Librerías Externas)
