@@ -38,12 +38,12 @@ Se incorporaron:
 
 - `README.md` → Descripción general y estado actualizado del proyecto.
 - `index.html` → Integración de Toastify-js y actualización de recursos.
-- `api/data.json` → Catálogo JSON consumido mediante `fetch()`.
+- `api/peliculas.json` → Catálogo JSON consumido mediante `fetch()`.
 - `js/api/apiService.js` → Servicio asíncrono de API.
 - `js/utils/notifications.js` → Wrapper de notificaciones Toastify-js.
 - `js/test/api.spec.js` → Pruebas de éxito y error de fetch.
 - `js/test/library.spec.js` → Pruebas de la librería externa.
-- `js/test/test-runner.html` → Ejecución de las 104 specs.
+- `js/test/test-runner.html` → Ejecución de las 109 specs verificadas.
 - `docs/03-specs/segundo-parcial/` → Especificaciones de los roles.
 - `docs/04-testing/test-case-11-lighthouse-baseline.md` → Auditoría inicial.
 - `docs/04-testing/test-case-12-lighthouse-post-fetch.md` → Auditoría post-fetch.
@@ -55,7 +55,7 @@ Se incorporaron:
 
 ## 🧪 Resultados de validación
 
-- **Jasmine:** 104 specs PASS / 0 specs FAIL.
+- **Jasmine:** 109 specs PASS / 0 specs FAIL (Jasmine 5.10.0).
 - **Lighthouse baseline:** Performance 72; Accessibility 96; Best Practices 100; SEO 100.
 - **Lighthouse post-fetch:** Performance 72; Accessibility 96; Best Practices 100; SEO 100.
 - **Lighthouse post-librería:** Performance 70; Accessibility 96; Best Practices 100; SEO 100.
@@ -82,16 +82,16 @@ Las evidencias, capturas y observaciones fueron registradas en `docs/04-testing/
 - [x] Se revisaron los comentarios de revisión en cada PR individual.
 - [x] Las funcionalidades del Segundo Parcial fueron integradas y probadas.
 - [ ] Esta Pull Request se realiza desde `release/segundo-parcial` hacia `master`.
-- [ ] Se notificó en el canal de comunicación del curso con el formato correcto.
+- [ ] Se publicó la notificación en el canal de comunicación del curso con el enlace efectivo de esta PR.
 
 ---
 
 ## 📣 Comunicación en Slack / Canal del curso
 
-Una vez creada esta Pull Request, notificamos en el canal:
+Publicar en el canal de Slack/Campus la siguiente notificación, reemplazando el enlace por la URL efectiva de la PR antes de enviarla:
 
 ```text
-[Segundo Parcial][GRUPO 1](ENLACE_A_ESTA_PULL_REQUEST)
+[Segundo Parcial][GRUPO 1](https://github.com/keviineze/proyecto-web-peliculas/pull/129)
 ```
 
 Luego iniciamos un hilo mencionando a **@Matías Velasquez** indicando el contenido general de la entrega.

@@ -330,5 +330,7 @@ describe("ApiService", function () {
 
     expect(minified.length).toBeLessThan(source.length);
     expect(minified).toContain("export class ApiService");
+    expect(minified).toContain('"api/peliculas.json"');
+    expect(minified).not.toContain("api/data.json");
   });
 });

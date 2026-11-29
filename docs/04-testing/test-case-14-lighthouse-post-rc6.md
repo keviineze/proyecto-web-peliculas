@@ -54,3 +54,15 @@ Informes reproducibles:
 - [Desktop JSON](./rc9-pages-desktop.report.json)
 
 La medición PageSpeed desktop aportada durante el Code Review registró 75/100 como medición previa. El retest final registra 100/100, por lo que el hallazgo queda resuelto sobre el despliegue público.
+
+## Retest local de accesibilidad posterior a RC14–RC19
+
+- **Fecha:** 2026-11-29
+- **URL:** `http://localhost:8000/` (rama de correcciones; aún no publicada en GitHub Pages)
+- **Herramientas:** Lighthouse 12.8.2, Chrome Headless 158, preset desktop
+- **Resultados:** Accessibility 100; Best Practices 100; SEO 100; Performance 85.
+- **Verificaciones RC15/RC17/RC19:** auditoría de contraste sin elementos fallidos; `aria-prohibited-attr` sin elementos fallidos. La región `.catalog-grid` tiene `role="region"`, nombre accesible y `aria-live="polite"`.
+- **RC18:** se eliminó el preload de la imagen porque se insertaba después de resolver el fetch; el primer slide usa el mismo recurso del primer registro y conserva `fetchpriority="high"`. El HTML ya no declara un preload de imagen no consumido.
+- **RC16:** Jasmine 5.10.0 ejecutó 109 specs, 0 fallos.
+- **Issue #106:** permanece cerrada; este retest local justifica el cierre para el defecto de contraste. La verificación publicada deberá repetirse tras desplegar esta rama.
+- **Informe Lighthouse JSON:** [`rc15-19-lighthouse-desktop.report.json`](./rc15-19-lighthouse-desktop.report.json).

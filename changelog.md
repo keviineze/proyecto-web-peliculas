@@ -6,6 +6,10 @@ Este archivo se actualiza con cada Pull Request para registrar avances y correcc
 
 ## [Unreleased]
 
+### Fixed
+
+- [fix/rc13-a-19] **Corregir endpoint de catálogo, accesibilidad y evidencia de revisión (RC13–RC19)** | PR [#129](https://github.com/keviineze/proyecto-web-peliculas/pull/129) | 109 specs PASS; Lighthouse desktop local: Accessibility 100, sin fallos de contraste ni ARIA prohibida. Publicación/retetest en GitHub Pages y notificación Slack/Campus pendientes; RC11 bloqueado por PR fuente inaccesibles.
+
 ## [Release Segundo Parcial] - 2026-11-27
 
 ### Added
