@@ -18,6 +18,14 @@ Este archivo se actualiza con cada Pull Request para registrar avances y correcc
 
 - [feature/dev-async-fetch-api] **[A2P] Desarrollador JS Asíncrono: ApiService, fetch y estados de carga** | Issue [#108](https://github.com/keviineze/proyecto-web-peliculas/issues/108) | [PR #124](https://github.com/keviineze/proyecto-web-peliculas/pull/124) | @Davidsoria99 (Desarrollador JS Asíncrono)
 
+### Fixed
+
+- [fix/rc1-rc5-fetch-catalogo] **fix(api): resolver RC1-RC5** | Issue [#131](https://github.com/keviineze/proyecto-web-peliculas/issues/131) | [PR #130](https://github.com/keviineze/proyecto-web-peliculas/pull/130) | @Davidsoria99 (Desarrollador JS Asíncrono)
+
+- [fix/rc7-rc8-toastify-libreria] **fix(libreria): resolver RC7 y RC8** | Issue [#127](https://github.com/keviineze/proyecto-web-peliculas/issues/127) | [PR #132](https://github.com/keviineze/proyecto-web-peliculas/pull/132) | @Davidsoria99 (Desarrollador JS Librerías Externas)
+
+- [fix/rc6-rendimiento-fetch] **fix(api): resolver RC6** | Issue [#126](https://github.com/keviineze/proyecto-web-peliculas/issues/126) | [PR #133](https://github.com/keviineze/proyecto-web-peliculas/pull/133) | @Davidsoria99 (Desarrollador JS Asíncrono)
+
 ## [Release Cuarta Entrega] - 2026-11-22
 
 ### Added
