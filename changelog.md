@@ -10,7 +10,7 @@ Este archivo se actualiza con cada Pull Request para registrar avances y correcc
 
 ### Added
 
-- [feature/coord-devops-segundo-parcial] **Segundo Parcial - Coordinador / DevOps (planificación inicial y gestión de correcciones)** | Issue [#123](https://github.com/keviineze/proyecto-web-peliculas/issues/123) | [PR #122](https://github.com/keviineze/proyecto-web-peliculas/pull/122) | @GonzaloBarbano (Coordinador / DevOps)
+- [feature/coord-devops-segundo-parcial] **docs: planificar coordinacion del segundo parcial** | Issue [#123](https://github.com/keviineze/proyecto-web-peliculas/issues/123) | [PR #122](https://github.com/keviineze/proyecto-web-peliculas/pull/122) | @GonzaloBarbano (Coordinador / DevOps)
 
 - [feature/tester-qa-js-testing-suite] **[A2P] Tester QA/JS - Testing avanzado: `api.spec.js`, `library.spec.js` y auditorías Lighthouse TC11–TC13** | Issue [#102](https://github.com/keviineze/proyecto-web-peliculas/issues/102) | Issues de hallazgos [#103](https://github.com/keviineze/proyecto-web-peliculas/issues/103), [#104](https://github.com/keviineze/proyecto-web-peliculas/issues/104), [#105](https://github.com/keviineze/proyecto-web-peliculas/issues/105), [#106](https://github.com/keviineze/proyecto-web-peliculas/issues/106) + [#126](https://github.com/keviineze/proyecto-web-peliculas/issues/126) y [#127](https://github.com/keviineze/proyecto-web-peliculas/issues/127) | [PR #128](https://github.com/keviineze/proyecto-web-peliculas/pull/128) | @keviineze (Tester QA/JS)
 
@@ -25,6 +25,8 @@ Este archivo se actualiza con cada Pull Request para registrar avances y correcc
 - [fix/rc7-rc8-toastify-libreria] **fix(libreria): resolver RC7 y RC8** | Issue [#127](https://github.com/keviineze/proyecto-web-peliculas/issues/127) | [PR #132](https://github.com/keviineze/proyecto-web-peliculas/pull/132) | @Davidsoria99 (Desarrollador JS Librerías Externas)
 
 - [fix/rc6-rendimiento-fetch] **fix(api): resolver RC6** | Issue [#126](https://github.com/keviineze/proyecto-web-peliculas/issues/126) | [PR #133](https://github.com/keviineze/proyecto-web-peliculas/pull/133) | `js/api/apiService.min.js`, Lighthouse móvil posterior y validación Jasmine documentados | @Davidsoria99 (Desarrollador JS Asíncrono)
+
+- [fix/rc5-10] **Correccion rc5-9-10** | Issue [#135](https://github.com/keviineze/proyecto-web-peliculas/issues/135) | [PR #134](https://github.com/keviineze/proyecto-web-peliculas/pull/134) | @GonzaloBarbano (Coordinador / DevOps)
 
 ## [Release Cuarta Entrega] - 2026-11-22
 
