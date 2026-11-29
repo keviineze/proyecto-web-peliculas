@@ -262,8 +262,8 @@ function toggleFavorite(titleId) {
   if (result.ok) {
     const isFavorite = library.findEntry(titleId)?.getIsFavorite() ?? false;
     const message = isFavorite
-      ? `${content.getTitle()} se agregó a Mi Lista.`
-      : `${content.getTitle()} se quitó de Mi Lista.`;
+      ? `${content.getTitle()} se agregó a Favoritos.`
+      : `${content.getTitle()} se quitó de Favoritos.`;
     renderMessage(
       document.getElementById("library-feedback"),
       message,

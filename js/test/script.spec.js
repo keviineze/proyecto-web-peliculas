@@ -170,6 +170,17 @@ describe("Interfaz de catálogo y biblioteca", function () {
     expect(restoredButton.textContent).toBe("Agregar a Mi Lista");
   });
 
+  it("notifica explícitamente al agregar y quitar títulos de Favoritos", function () {
+    const button = getFavoriteButton("interstellar");
+    const feedback = document.getElementById("library-feedback");
+
+    button.click();
+    expect(feedback.textContent).toBe("Interstellar se agregó a Favoritos.");
+
+    getFavoriteButton("interstellar").click();
+    expect(feedback.textContent).toBe("Interstellar se quitó de Favoritos.");
+  });
+
   it("filtra Mi Lista y muestra explícitamente los contenidos favoritos", function () {
     getFavoriteButton("interstellar").click();
     const favoritesFilter = document.querySelector(
