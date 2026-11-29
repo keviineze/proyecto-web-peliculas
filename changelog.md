@@ -24,7 +24,7 @@ Este archivo se actualiza con cada Pull Request para registrar avances y correcc
 
 - [fix/rc7-rc8-toastify-libreria] **fix(libreria): resolver RC7 y RC8** | Issue [#127](https://github.com/keviineze/proyecto-web-peliculas/issues/127) | [PR #132](https://github.com/keviineze/proyecto-web-peliculas/pull/132) | @Davidsoria99 (Desarrollador JS Librerías Externas)
 
-- [fix/rc6-rendimiento-fetch] **fix(api): resolver RC6** | Issue [#126](https://github.com/keviineze/proyecto-web-peliculas/issues/126) | [PR #133](https://github.com/keviineze/proyecto-web-peliculas/pull/133) | @Davidsoria99 (Desarrollador JS Asíncrono)
+- [fix/rc6-rendimiento-fetch] **fix(api): resolver RC6** | Issue [#126](https://github.com/keviineze/proyecto-web-peliculas/issues/126) | [PR #133](https://github.com/keviineze/proyecto-web-peliculas/pull/133) | `js/api/apiService.min.js`, Lighthouse móvil posterior y validación Jasmine documentados | @Davidsoria99 (Desarrollador JS Asíncrono)
 
 ## [Release Cuarta Entrega] - 2026-11-22
 

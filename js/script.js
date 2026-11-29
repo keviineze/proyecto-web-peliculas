@@ -2,7 +2,7 @@ import { Catalog } from "./models/Catalog.js";
 import { Library } from "./models/Library.js";
 import { LibraryStorage } from "./utils/libraryStorage.js";
 import { ListExport } from "./utils/listExport.js";
-import { ApiService } from "./api/apiService.js";
+import { ApiService } from "./api/apiService.min.js";
 import { showToast } from "./utils/notifications.js";
 
 const FEEDBACK_TIMEOUT_MS = 4000;

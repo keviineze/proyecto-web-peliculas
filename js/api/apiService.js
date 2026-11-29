@@ -125,7 +125,9 @@ export class ApiService {
    * @returns {object[]} Matching items.
    */
   static filterByCategory(items, category) {
-    const normalized = String(category ?? "").trim().toLocaleLowerCase("es");
+    const normalized = String(category ?? "")
+      .trim()
+      .toLocaleLowerCase("es");
     if (!normalized) {
       return Array.isArray(items) ? [...items] : [];
     }
@@ -249,20 +251,11 @@ export class ApiService {
     container.append(text, button);
   }
 
-  /** @type {typeof ApiService.showLoading} */
   showLoading(container) {
     ApiService.showLoading(container);
   }
 
-  /** @type {typeof ApiService.hideLoading} */
-  hideLoading(container) {
-    ApiService.hideLoading(container);
-  }
-
-  /** @type {typeof ApiService.showError} */
   showError(container, message, retry) {
     ApiService.showError(container, message, retry);
   }
 }
-
-export default ApiService;

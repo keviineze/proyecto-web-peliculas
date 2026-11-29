@@ -314,4 +314,21 @@ describe("ApiService", function () {
       expect(fetchSpy).toHaveBeenCalledTimes(2);
     });
   });
+
+  it("debe disponer de un artefacto minificado de apiService", async function () {
+    const [minResponse, sourceResponse] = await Promise.all([
+      fetch("/js/api/apiService.min.js"),
+      fetch("/js/api/apiService.js"),
+    ]);
+    expect(minResponse.ok).toBeTrue();
+    expect(sourceResponse.ok).toBeTrue();
+
+    const [minified, source] = await Promise.all([
+      minResponse.text(),
+      sourceResponse.text(),
+    ]);
+
+    expect(minified.length).toBeLessThan(source.length);
+    expect(minified).toContain("export class ApiService");
+  });
 });
