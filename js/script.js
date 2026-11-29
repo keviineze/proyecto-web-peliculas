@@ -136,6 +136,31 @@ function configureEvents() {
 }
 
 function handleClick(event) {
+  const navbarToggler = event.target.closest("[data-bs-toggle='collapse']");
+  if (navbarToggler) {
+    const target = document.querySelector(navbarToggler.dataset.bsTarget);
+    if (target) {
+      event.preventDefault();
+      target.classList.toggle("show");
+      navbarToggler.setAttribute("aria-expanded", String(target.classList.contains("show")));
+    }
+    return;
+  }
+
+  const carouselControl = event.target.closest("[data-bs-slide]");
+  if (carouselControl) {
+    event.preventDefault();
+    const carousel = document.querySelector("#featured-carousel");
+    const items = [...carousel?.querySelectorAll(".carousel-item") ?? []];
+    if (items.length) {
+      const activeIndex = items.findIndex((item) => item.classList.contains("active"));
+      const direction = carouselControl.dataset.bsSlide === "next" ? 1 : -1;
+      const nextIndex = (activeIndex + direction + items.length) % items.length;
+      items.forEach((item, index) => item.classList.toggle("active", index === nextIndex));
+    }
+    return;
+  }
+
   const listFilter = event.target.closest("[data-list-filter]");
   if (listFilter) {
     event.preventDefault();
