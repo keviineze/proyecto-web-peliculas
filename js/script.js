@@ -32,6 +32,7 @@ export function initializeApp({ loadCatalog = loadCatalogFromApi } = {}) {
 
 function renderCatalogInterface() {
   const contents = catalog.getAll();
+  renderCatalogFilters(contents);
   renderCatalog(contents);
   renderFeaturedCarousel(contents);
   renderLibrary();
@@ -44,6 +45,35 @@ function renderCatalogInterface() {
     searchForm ? searchForm.elements.filter.value : "",
     contents.length,
   );
+}
+
+function renderCatalogFilters(contents) {
+  const filter = document.getElementById("search-filter");
+  if (!filter) {
+    return;
+  }
+
+  const selectedValue = filter.value;
+  const options = [
+    ...new Set(
+      contents.flatMap((content) => [
+        content.getType(),
+        ...content.getGenres(),
+      ]),
+    ),
+  ].sort((left, right) => left.localeCompare(right, "es"));
+
+  const defaultOption = createElement("option", "", "Todos");
+  defaultOption.value = "";
+  filter.replaceChildren(
+    defaultOption,
+    ...options.map((value) => {
+      const option = createElement("option", "", value);
+      option.value = value;
+      return option;
+    }),
+  );
+  filter.value = options.includes(selectedValue) ? selectedValue : "";
 }
 
 function loadCatalogFromApi() {
@@ -232,8 +262,8 @@ function toggleFavorite(titleId) {
   if (result.ok) {
     const isFavorite = library.findEntry(titleId)?.getIsFavorite() ?? false;
     const message = isFavorite
-      ? `${content.getTitle()} se agregó a Mi Lista.`
-      : `${content.getTitle()} se quitó de Mi Lista.`;
+      ? `${content.getTitle()} se agregó a Favoritos.`
+      : `${content.getTitle()} se quitó de Favoritos.`;
     renderMessage(
       document.getElementById("library-feedback"),
       message,

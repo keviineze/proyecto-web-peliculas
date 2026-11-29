@@ -79,7 +79,7 @@ describe("ApiService", function () {
         fakeResponse(RAW_CATALOG),
       );
       await ApiService.fetchCatalog();
-      expect(fetchSpy).toHaveBeenCalledWith("api/data.json", {
+      expect(fetchSpy).toHaveBeenCalledWith("api/peliculas.json", {
         headers: { Accept: "application/json" },
       });
     });

@@ -139,7 +139,7 @@ Metodología unificada para las tres corridas del parcial:
 2. **Prioridad 2 — Render-blocking (issues #105 y la nueva del TC13):** cargar el CSS de Toastify de forma no bloqueante (`preload` + `media="print" onload` o inline del CSS crítico) recupera buena parte de los 1.130 ms.
 3. **Prioridad 3 — Contraste de texto/fondo (issue #106):** único fallo de Accessibility en los tres estados.
 4. **Prioridad 4 — JS sin minificar (63 KiB) y tareas largas (4):** minificar `apiService.js` y revisar el orden de scripts.
-5. Caché de `api/data.json` y assets en Pages (issue #105), condición necesaria para medir cache lifetimes en condiciones reales.
+5. Caché de `api/peliculas.json` y assets en Pages (issue #105), condición necesaria para medir cache lifetimes en condiciones reales.
 
 ## Issues Generadas
 - [#127] Hacer no render-blocking el CSS de Toastify (render-blocking 980 → 1.130 ms tras integrar la librería) → @Davidsoria99 (Desarrollador JS Librerías Externas)
@@ -153,3 +153,12 @@ Comparación evolutiva completa tras las tres auditorías: **Accessibility 96 �
 Ambas features integradas fueron **controladas**: fetch fue neutral (72 → 72) y la librería costó 2 puntos explicables por el CSS render-blocking del CDN (+150 ms) y 2 tareas largas adicionales, sin efectos en accesibilidad, buenas prácticas ni SEO. El verdadero freno del proyecto es **preexistente**: el CLS de 0.713 y el contraste insuficiente, ambos reportados en el baseline (#104 y #106) y cerrados sin resolución.
 
 **Estado final del proyecto:** 3 de 4 umbrales cumplidos; Performance requiere atacar CLS + render-blocking + minificación de JS para acercarse al ≥95. Con las 5 recomendaciones anteriores resueltas, el puntaje tiene margen claro de recuperación sin afectar las features ya integradas.
+
+### Seguimiento posterior — Issue #127
+
+Como corrección posterior a esta auditoría, la hoja CDN de Toastify se carga
+con `media="print"` y cambia a `media="all"` al completar la descarga. Se
+conservan SRI y `crossorigin="anonymous"` y se agrega un enlace estándar dentro
+de `<noscript>`. Esto elimina la hoja de Toastify de los recursos CSS
+render-blocking cuando JavaScript está habilitado; la auditoría Lighthouse TC13
+debe repetirse para medir el impacto real en Performance.

@@ -165,8 +165,9 @@ main > div.row {
 .featured-slide-image {
   display: block;
   width: 100%;
-  height: clamp(180px, 28vw, 260px);
+  height: clamp(200px, 32vw, 320px);
   object-fit: contain;
+  object-position: center;
   background: var(--color-background);
 }
 
@@ -273,7 +274,7 @@ main > div.row {
   }
 
   .featured-slide-image {
-    height: 160px;
+    height: clamp(180px, 52vw, 240px);
   }
 
   .featured-section > h2 {

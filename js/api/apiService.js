@@ -8,7 +8,7 @@ export class ApiService {
    * @returns {Promise<object[]>} Sanitized catalog records.
    * @throws {Error} When the response is not successful or the payload is invalid.
    */
-  static async fetchCatalog(endpoint = "api/data.json") {
+  static async fetchCatalog(endpoint = "api/peliculas.json") {
     let response;
     try {
       response = await fetch(endpoint, {
@@ -179,7 +179,7 @@ export class ApiService {
    * @param {string} endpoint JSON resource URL.
    * @returns {Promise<object[]>} Sanitized catalog records.
    */
-  fetchCatalog(endpoint = "api/data.json") {
+  fetchCatalog(endpoint = "api/peliculas.json") {
     return ApiService.fetchCatalog(endpoint);
   }
 

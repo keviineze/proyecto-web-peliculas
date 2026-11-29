@@ -114,6 +114,19 @@ describe("Interfaz de catálogo y biblioteca", function () {
     expect(catalogImages[0].height).toBe(400);
   });
 
+  it("genera las opciones únicas de tipo y género ordenadas desde el catálogo", function () {
+    const options = [...document.getElementById("search-filter").options];
+
+    expect(options.map((option) => option.value)).toEqual([
+      "",
+      "Animación y fantasía",
+      "Ciencia ficción",
+      "Misterio y ciencia ficción",
+      "Película",
+      "Serie",
+    ]);
+  });
+
   it("actualiza los resultados al buscar y filtrar desde el formulario", function () {
     const query = document.getElementById("search-query");
     const filter = document.getElementById("search-filter");
@@ -175,6 +188,17 @@ describe("Interfaz de catálogo y biblioteca", function () {
     const restoredButton = getFavoriteButton("interstellar");
     expect(restoredButton.getAttribute("aria-pressed")).toBe("false");
     expect(restoredButton.textContent).toBe("Agregar a Mi Lista");
+  });
+
+  it("notifica explícitamente al agregar y quitar títulos de Favoritos", function () {
+    const button = getFavoriteButton("interstellar");
+    const feedback = document.getElementById("library-feedback");
+
+    button.click();
+    expect(feedback.textContent).toBe("Interstellar se agregó a Favoritos.");
+
+    getFavoriteButton("interstellar").click();
+    expect(feedback.textContent).toBe("Interstellar se quitó de Favoritos.");
   });
 
   it("filtra Mi Lista y muestra explícitamente los contenidos favoritos", function () {

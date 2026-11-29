@@ -8,7 +8,7 @@
 - **Dispositivo de auditoría:** Mobile (predeterminado de Lighthouse)
 - **Ejecución:** Chrome DevTools → pestaña Lighthouse → categorías Performance, Accessibility, Best Practices y SEO
 - **Cambios implementados (respecto al baseline):**
-  - `js/api/apiService.js` con `fetchCatalog()` que consume `api/data.json` (6 títulos) vía `fetch()`
+  - `js/api/apiService.js` con `fetchCatalog()` que consume `api/peliculas.json` (6 títulos) vía `fetch()`
   - Estados de carga y error accesibles (`showLoading`, `hideLoading`, `showError` con botón "Reintentar")
   - Procesamiento de datos con `map`, `filter` y `reduce` (`processCollection`, `filterByCategory`, `calculateStats`)
 
@@ -117,12 +117,12 @@ Metodología unificada para las tres corridas del parcial:
 \* En localhost, `python -m http.server` no envía cabeceras `Cache-Control`, por lo que este hallazgo **no es directamente comparable** con el baseline servido por GitHub Pages; la configuración de caché real debe auditarse en Pages (issue #105).
 
 ### Análisis de Impacto
-- **Performance (72 → 72, sin cambios):** el consumo asíncrono **no degradó el puntaje global**, pero emascaró mejoras reales: FCP y Speed Index mejoraron (servido en local) mientras LCP empeoró 0.2 s por la llamada de red adicional a `api/data.json`. El peso del nuevo código (`apiService.js`, ~268 líneas) se refleja en **+19 KiB de JS por minificar**, **+7 KiB de JS sin usar** y **+1 tarea larga** en el hilo principal.
+- **Performance (72 → 72, sin cambios):** el consumo asíncrono **no degradó el puntaje global**, pero emascaró mejoras reales: FCP y Speed Index mejoraron (servido en local) mientras LCP empeoró 0.2 s por la llamada de red adicional a `api/peliculas.json`. El peso del nuevo código (`apiService.js`, ~268 líneas) se refleja en **+19 KiB de JS por minificar**, **+7 KiB de JS sin usar** y **+1 tarea larga** en el hilo principal.
 - **CLS (0.71 → 0.713):** sigue sin corregir; el problema es de maquetación (carrusel/bloques que se desplazan), no de fetch. Corresponde a la issue #104.
 - **Accessibility / Best Practices / SEO:** estables en 96 / 100 / 100. Fetch no introdujo regresiones.
 - **Recomendaciones:**
   - Minificar y hacer tree-shaking de `js/api/apiService.js` en el bundle final (ataca los 63 KiB de minify + 97 KiB sin usar).
-  - Configurar `Cache-Control`/`ETag` para `api/data.json` (o estrategia *stale-while-revalidate*) — issue #105.
+  - Configurar `Cache-Control`/`ETag` para `api/peliculas.json` (o estrategia *stale-while-revalidate*) — issue #105.
   - Priorizar la corrección de CLS (#104) antes que cualquier otra optimización de Performance.
   - Precargar el recurso LCP (imagen del carrusel) para atacar *LCP request discovery*.
 
