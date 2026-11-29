@@ -27,7 +27,7 @@ Las suites se ejecutan en el navegador y el reporte de Jasmine muestra el total 
 
 ## Resultados y Evidencias
 
-- **Última ejecución:** 2026-11-27 — **104 specs, 0 failures (100% PASS)** en Jasmine 5.10.0 (66 specs existentes + 38 nuevos: 25 de `api.spec.js` y 13 de `library.spec.js`).
+- **Última ejecución:** 2026-11-29 — **105 specs, 0 failures (100% PASS)** en Jasmine 5.10.0. Incluye la regresión RC7 para los mensajes de Favoritos y la verificación RC8 de la carga no bloqueante del CSS CDN.
 - **Capturas de resultados:**
 
 ![Resumen completo de todas las suites (104 specs, 0 failures)](capturas/captura-runner-104-specs.jpeg)
