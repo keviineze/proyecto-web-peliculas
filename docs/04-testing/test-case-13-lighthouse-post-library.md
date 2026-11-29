@@ -169,18 +169,11 @@ Ambas features integradas fueron **controladas**: fetch fue neutral (72 → 72) 
 
 Se repite el TC13 contra la URL final publicada, incluyendo fetch, Toastify-js, opciones dinámicas y el artefacto minimizado.
 
-- **Mobile:** Performance 98; Accessibility 96; Best Practices 100; SEO 100.
-- **Desktop:** Performance 100; Accessibility 92; Best Practices 96; SEO 100.
+- **Mobile:** Performance 95; Accessibility 100; Best Practices 100; SEO 100.
+- **Desktop:** Performance 85; Accessibility 100; Best Practices 100; SEO 100.
+- **Umbral obligatorio:** Accessibility ≥95 cumple en ambos perfiles.
 - **CLS final:** 0.01 en mobile y desktop.
 - **TBT final:** 0 ms en ambas configuraciones.
+- **Informes públicos:** [Desktop JSON](./rc22-pages-desktop.report.json), [Mobile JSON](./rc22-pages-mobile.report.json).
 
-Evidencia reproducible: [`rc9-pages-mobile.report.html`](./rc9-pages-mobile.report.html) y [`rc9-pages-desktop.report.html`](./rc9-pages-desktop.report.html). El resultado final supera el umbral móvil y desktop de Performance y deja las otras categorías dentro de los criterios definidos.
-
-### Seguimiento posterior — Issue #127
-
-Como corrección posterior a esta auditoría, la hoja CDN de Toastify se carga
-con `media="print"` y cambia a `media="all"` al completar la descarga. Se
-conservan SRI y `crossorigin="anonymous"` y se agrega un enlace estándar dentro
-de `<noscript>`. Esto elimina la hoja de Toastify de los recursos CSS
-render-blocking cuando JavaScript está habilitado; la auditoría Lighthouse TC13
-debe repetirse para medir el impacto real en Performance.
+El resultado publicado reemplaza la medición histórica anterior y constituye la evidencia vigente. La [issue #106](https://github.com/keviineze/proyecto-web-peliculas/issues/106) queda cerrada con evidencia pública verificable: 100 en Accessibility y ausencia de contrastes o atributos ARIA prohibidos fallidos en ambos perfiles.

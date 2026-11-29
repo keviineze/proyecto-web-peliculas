@@ -93,14 +93,22 @@ El estado baseline del proyecto alcanza **96 en Accessibility, 100 en Best Pract
 
 Este resultado es esperable para un baseline: su función es establecer el punto de partida y generar las issues de corrección. Se recomienda atacar CLS, imágenes y render-blocking **antes** de integrar el consumo de API, porque la fase post-fetch agregará llamadas de red y probablemente degrade aún más Performance; así el comparativo de los Test Cases 12 y 13 será más limpio.
 
-## Retest final sobre el despliegue — 29/11/2026
+## Retest final publicado — RC22 — 29/11/2026
 
-Se repite el TC11 sobre la URL final publicada en GitHub Pages, en el estado desplegado tras las correcciones RC1–RC8 y RC6.
+Se repitió Lighthouse directamente sobre la URL final publicada en GitHub Pages, después de las correcciones RC13–RC19.
 
-- **URL:** https://keviineze.github.io/proyecto-web-peliculas/
-- **Mobile:** Performance 98, Accessibility 96, Best Practices 100, SEO 100.
-- **Desktop:** Performance 100, Accessibility 92, Best Practices 96, SEO 100.
-- **Métricas mobile:** FCP 1.8 s, LCP 1.8 s, CLS 0.01, Speed Index 1.9 s, TBT 0 ms.
-- **Métricas desktop:** FCP 0.5 s, LCP 0.6 s, CLS 0.01, Speed Index 0.5 s, TBT 0 ms.
+- **URL publicada:** https://keviineze.github.io/proyecto-web-peliculas/
+- **Herramientas:** Lighthouse 12.8.2, Chrome Headless 158.
+- **Mobile:** Performance 95, Accessibility 100, Best Practices 100, SEO 100.
+- **Desktop:** Performance 85, Accessibility 100, Best Practices 100, SEO 100.
+- **Umbral obligatorio:** Accessibility ≥95 cumple en ambos perfiles; el desktop pasó de 92 a 100.
+- **Verificaciones:** no quedan elementos con contraste fallido ni `aria-prohibited-attr` fallidos.
 
-La medición PageSpeed desktop aportada en la revisión original registró **75**, con hallazgos de render-blocking, layout shifts, LCP, dependencias de red, caché e imágenes. Se conserva como evidencia previa. El retest sobre el despliegue final obtiene **100** en desktop y demuestra la resolución del problema de rendimiento; los informes reproducibles están en [`rc9-pages-desktop.report.json`](./rc9-pages-desktop.report.json) y [`rc9-pages-mobile.report.json`](./rc9-pages-mobile.report.json).
+Informes públicos reproducibles del retest:
+
+- [Desktop JSON](./rc22-pages-desktop.report.json)
+- [Desktop HTML](./rc22-pages-desktop.report.html)
+- [Mobile JSON](./rc22-pages-mobile.report.json)
+- [Mobile HTML](./rc22-pages-mobile.report.html)
+
+La medición anterior se conserva como evidencia histórica sin sustituir el retest vigente. El retest publicado actual obtiene Accessibility 100, por lo que la corrección queda demostrada sobre el despliegue público. El cierre de la [issue #106](https://github.com/keviineze/proyecto-web-peliculas/issues/106) queda justificado por la ausencia de fallos de contraste en los informes publicados y por el umbral cumplido.

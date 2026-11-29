@@ -151,9 +151,11 @@ El hallazgo crítico sigue siendo el **CLS de 0.713**, heredado del baseline y a
 
 Se repite el TC12 contra la URL final publicada, en lugar del servidor local intermedio. El despliegue final mantiene el consumo de `api/peliculas.json` y carga el artefacto optimizado `js/api/apiService.min.js`.
 
-- **Mobile:** Performance 98; Accessibility 96; Best Practices 100; SEO 100.
-- **Desktop:** Performance 100; Accessibility 92; Best Practices 96; SEO 100.
+- **Mobile:** Performance 95; Accessibility 100; Best Practices 100; SEO 100.
+- **Desktop:** Performance 85; Accessibility 100; Best Practices 100; SEO 100.
+- **Umbral obligatorio:** Accessibility ≥95 cumple en ambos perfiles.
 - **CLS final:** 0.01 en mobile y desktop.
 - **TBT final:** 0 ms en ambas configuraciones.
+- **Informes públicos:** [Desktop JSON](./rc22-pages-desktop.report.json), [Mobile JSON](./rc22-pages-mobile.report.json).
 
-Evidencia reproducible: [`rc9-pages-mobile.report.html`](./rc9-pages-mobile.report.html) y [`rc9-pages-desktop.report.html`](./rc9-pages-desktop.report.html). Las mediciones 72/72 históricas se conservan como baseline intermedio, pero el estado final cumple el umbral obligatorio ≥95.
+El resultado publicado reemplaza la medición histórica anterior y constituye la evidencia vigente. La [issue #106](https://github.com/keviineze/proyecto-web-peliculas/issues/106) queda cerrada con evidencia pública de contraste: el puntaje de Accessibility es 100 y no se reportan auditores fallidos de contraste ni ARIA prohibida.
