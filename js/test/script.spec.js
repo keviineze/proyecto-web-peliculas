@@ -94,6 +94,26 @@ describe("Interfaz de catálogo y biblioteca", function () {
     );
   });
 
+  it("prioriza la imagen LCP y difiere las imágenes fuera del primer pantallazo", function () {
+    const carouselImages = document.querySelectorAll(
+      "#featured-carousel .featured-slide-image",
+    );
+    const catalogImages = document.querySelectorAll(".catalog-card img");
+
+    expect(carouselImages[0].getAttribute("fetchpriority")).toBe("high");
+    expect(carouselImages[0].loading).toBe("eager");
+    expect(carouselImages[0].decoding).toBe("async");
+    expect(carouselImages[0].width).toBe(640);
+    expect(carouselImages[0].height).toBe(360);
+
+    expect(carouselImages[1].loading).toBe("lazy");
+    expect(carouselImages[1].decoding).toBe("async");
+    expect(catalogImages[0].loading).toBe("lazy");
+    expect(catalogImages[0].decoding).toBe("async");
+    expect(catalogImages[0].width).toBe(640);
+    expect(catalogImages[0].height).toBe(400);
+  });
+
   it("genera las opciones únicas de tipo y género ordenadas desde el catálogo", function () {
     const options = [...document.getElementById("search-filter").options];
 

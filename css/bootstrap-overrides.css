@@ -150,6 +150,7 @@ main > div.row {
 .featured-carousel .carousel-inner {
   width: calc(100% - 8rem);
   max-width: 740px;
+  min-height: 380px;
   margin: 0 auto;
   overflow: hidden;
   border: 1px solid var(--color-border);
@@ -287,6 +288,7 @@ main > div.row {
 
   .featured-carousel .carousel-inner {
     width: calc(100% - 6rem);
+    min-height: 370px;
   }
 
   main > div.row {
