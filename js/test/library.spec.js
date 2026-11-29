@@ -147,7 +147,7 @@ describe("showToast (librería externa Toastify)", function () {
       favoriteButton.type = "button";
       favoriteButton.setAttribute("data-action", "toggle-favorite");
       favoriteButton.dataset.titleId = "interstellar";
-      favoriteButton.textContent = "Mi Lista";
+      favoriteButton.textContent = "Favoritos";
       favoriteButton.addEventListener("click", function (event) {
         // Detiene la propagación para que el handler global registrado por
         // script.spec.js (si está cargado) no procese el botón de prueba.
@@ -169,7 +169,7 @@ describe("showToast (librería externa Toastify)", function () {
       }
     });
 
-    it("debe notificar por toast al actualizar un título en Mi Lista", function () {
+    it("debe notificar por toast al actualizar un título en Favoritos", function () {
       favoriteButton.click();
       expect(toastifySpy).toHaveBeenCalledTimes(1);
       expect(capturedOptions[0].text).toContain("Favoritos");
