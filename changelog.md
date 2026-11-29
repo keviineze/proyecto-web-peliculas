@@ -28,6 +28,8 @@ Este archivo se actualiza con cada Pull Request para registrar avances y correcc
 
 - [fix/rc13-a-19] **Correccion rc 13 a 19** | Issue [#137](https://github.com/keviineze/proyecto-web-peliculas/issues/137) | [PR #136](https://github.com/keviineze/proyecto-web-peliculas/pull/136) | @GonzaloBarbano (Coordinador / DevOps)
 
+- [fix/rc20-a-23] **Correcciones RC20, RC22 y RC23: revisión IA, Lighthouse publicado y limpieza de changelog** | Issue [#139](https://github.com/keviineze/proyecto-web-peliculas/issues/139) | [PR #138](https://github.com/keviineze/proyecto-web-peliculas/pull/138) | @GonzaloBarbano (Coordinador / DevOps)
+
 ## [Release Cuarta Entrega] - 2026-11-22
 
 ### Added
