@@ -230,6 +230,7 @@ main > div.row {
   main > div.row {
     gap: var(--space-4);
     margin-top: var(--space-4);
+    height: 1844px;
   }
 
   main > div.row > #biblioteca {

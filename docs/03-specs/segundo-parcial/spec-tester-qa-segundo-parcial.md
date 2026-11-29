@@ -97,7 +97,7 @@ Cobertura mínima exigida: inicialización, configuración, funcionalidad princi
 - [x] El spec BEFORE está commiteado antes de escribir cualquier test o correr Lighthouse.
 - [x] `js/test/api.spec.js` completo: éxito, error HTTP, error de red y procesamiento con map/filter/reduce.
 - [x] `js/test/library.spec.js` completo: inicialización, configuración, funcionalidad principal y manejo de errores.
-- [x] Ambos specs cargados en `test-runner.html` y suite en verde (0 failures) → **104 specs, 0 failures**.
+- [x] Ambos specs cargados en `test-runner.html` y suite en verde (0 failures) → **109 specs, 0 failures**.
 - [x] `js/test/script.spec.js` y `js/test/models.spec.js` actualizados si corresponde, manteniendo la cobertura — no requirieron cambios: el Desarrollador ya los había adaptado en las PR #124/#125 y siguen en verde.
 - [x] `docs/04-testing/test-case-11-lighthouse-baseline.md` documentado con métricas, umbrales e issues.
 - [x] `docs/04-testing/test-case-12-lighthouse-post-fetch.md` con comparación contra baseline y análisis de impacto.
@@ -143,10 +143,10 @@ completos, listos para pegar.
 > **Herramienta:** GitHub Copilot Agent Mode (asistente de IA) con los archivos fuente adjuntos como contexto, según lo planificado en el Momento 1 (sección 3). Salida revisada y ajustada manualmente (sección 4).
 
 ### 2. Resumen de resultados
-- **Tests:** **104 specs PASS / 0 specs FAIL** (Jasmine 5.10.0) — 66 specs preexistentes + 38 nuevos (25 en `api.spec.js`, 13 en `library.spec.js`). Captura: `js/test/capturas/captura-runner-104-specs.jpeg`.
-- **Lighthouse baseline (TC11):** Performance **72** ❌ · Accessibility **96** ✅ · Best Practices **100** ✅ · SEO **100** ✅ — [test-case-11](../04-testing/test-case-11-lighthouse-baseline.md), capturas en `docs/04-testing/screenshots/lighthouse-baseline-*.png`.
-- **Lighthouse post-fetch (TC12):** Performance **72** ❌ · Accessibility **96** ✅ · Best Practices **100** ✅ · SEO **100** ✅ — [test-case-12](../04-testing/test-case-12-lighthouse-post-fetch.md), capturas `lighthouse-post-fetch-*.png`.
-- **Lighthouse post-librería (TC13):** Performance **70** ❌ · Accessibility **96** ✅ · Best Practices **100** ✅ · SEO **100** ✅ — [test-case-13](../04-testing/test-case-13-lighthouse-post-library.md), capturas `lighthouse-post-library-*.png`.
+- **Tests:** **109 specs PASS / 0 specs FAIL** (Jasmine 5.10.0). Captura vigente: `js/test/capturas/captura-runner-109-specs.jpeg` si está disponible; si no, la evidencia vigente es el runner y `js/test/testing-doc.md`.
+- **Lighthouse histórico RC11:** TC11–TC13 comenzaron con Performance 72/72/70 y Accessibility 96. Estas mediciones se mantienen como evidencia histórica, no como estado final publicado.
+- **Lighthouse vigente RC22:** Mobile Performance 95, Accessibility 100, Best Practices 100, SEO 100. Desktop Performance 85, Accessibility 100, Best Practices 100, SEO 100. Informes: [`rc22-pages-mobile.report.json`](../04-testing/rc22-pages-mobile.report.json) y [`rc22-pages-desktop.report.json`](../04-testing/rc22-pages-desktop.report.json).
+- **Estado de cierre:** Accessibility cumple ≥95 en ambos perfiles. Performance móvil cumple ≥95; Performance desktop 85 sigue por debajo del umbral obligatorio ≥95 y el pendiente RC24 permanece abierto hasta nueva optimización/publicación.
 
 ### 3. Issues reportadas
 - **Cantidad:** 6 en total — 4 del baseline (TC11) + 2 nuevas de las auditorías post-integración (TC12/TC13).
@@ -154,7 +154,7 @@ completos, listos para pegar.
   - [#103](https://github.com/keviineze/proyecto-web-peliculas/issues/103) → @GonzaloBarbano (imágenes/LCP) — cerrada el 2026-11-27 sin corrección verificable.
   - [#104](https://github.com/keviineze/proyecto-web-peliculas/issues/104) → @GonzaloBarbano (CLS 0.71) — cerrada el 2026-11-27, hallazgo persistente en TC12/TC13 (CLS 0.713).
   - [#105](https://github.com/keviineze/proyecto-web-peliculas/issues/105) → @GonzaloBarbano (render-blocking + CSS/JS sin usar) — cerrada el 2026-11-27, persistente (890 → 980 → 1.130 ms).
-  - [#106](https://github.com/keviineze/proyecto-web-peliculas/issues/106) → @GonzaloBarbano (contraste) — cerrada el 2026-11-27, persistente (Accessibility 96 en los tres estados).
+  - [#106](https://github.com/keviineze/proyecto-web-peliculas/issues/106) → @GonzaloBarbano (contraste) — cerrada el 2026-11-27; histórico Accessibility 96 en TC11–TC13, retest vigente RC22 Accessibility 100 en ambos perfiles.
   - [#126](https://github.com/keviineze/proyecto-web-peliculas/issues/126) → @Davidsoria99 — JS agregado por fetch (63 KiB por minificar, 97 KiB sin usar, 2 tareas largas) — TC12.
   - [#127](https://github.com/keviineze/proyecto-web-peliculas/issues/127) → @Davidsoria99 — CSS de Toastify en render-blocking (+150 ms) — TC13.
 - La issue de tarea [#102](https://github.com/keviineze/proyecto-web-peliculas/issues/102) fue reabierta el 2026-11-27 con comentario de trazabilidad (cerrada prematuramente por @GonzaloBarbano el mismo día).
@@ -168,7 +168,7 @@ completos, listos para pegar.
 - **library.spec.js:** como el runner no carga el CDN, se mockea `window.Toastify` con `jasmine.createSpy` (instalado en `beforeEach`, eliminado en `afterEach`) y se validó la etiqueta del CDN real con `fetch("index.html")` + regex sobre la etiqueta `<script>`.
 - **Selección de selectores:** se usó `[data-action="toggle-favorite"]` en lugar de ids concretos, para no acoplarse al DOM que renderiza `script.spec.js`.
 - **Orden en el runner:** `api.spec.js` y `library.spec.js` se registraron al final para no alterar el estado del DOM que consumen los specs de interfaz.
-- **Verificación:** suite ejecutada en el navegador hasta dejar **104 specs, 0 failures**.
+- **Verificación:** suite ejecutada en el navegador hasta dejar **109 specs, 0 failures**.
 
 ---
 

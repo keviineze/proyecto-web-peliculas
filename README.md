@@ -182,7 +182,7 @@ El Segundo Parcial está integrado en la rama `release/segundo-parcial`. La apli
 ### Validación del Segundo Parcial
 
 - Jasmine: 109 specs PASS / 0 FAIL (ejecución local 2026-11-29).
-- Lighthouse final móvil sobre GitHub Pages: 98 Performance, 96 Accessibility, 100 Best Practices y 100 SEO.
-- Lighthouse final desktop sobre GitHub Pages: 100 Performance, 92 Accessibility, 96 Best Practices y 100 SEO.
-- Retest desktop local posterior a RC14–RC19: Accessibility 100, sin fallos de contraste ni atributos ARIA prohibidos. Evidencia: [`docs/04-testing/test-case-14-lighthouse-post-rc6.md`](docs/04-testing/test-case-14-lighthouse-post-rc6.md); pendiente de publicación en GitHub Pages.
-- La medición PageSpeed desktop aportada durante la revisión registró 75 como medición previa; el retest final sobre el despliegue corregido alcanza 100/100.
+- Lighthouse final móvil sobre GitHub Pages: 95 Performance, 100 Accessibility, 100 Best Practices y 100 SEO. [Informe JSON RC22](docs/04-testing/rc22-pages-mobile.report.json) · [Informe HTML RC22](docs/04-testing/rc22-pages-mobile.report.html).
+- Lighthouse final desktop sobre GitHub Pages: 85 Performance, 100 Accessibility, 100 Best Practices y 100 SEO. [Informe JSON RC22](docs/04-testing/rc22-pages-desktop.report.json) · [Informe HTML RC22](docs/04-testing/rc22-pages-desktop.report.html).
+- El retest público vigente fue publicado el 2026-11-29 sobre `https://keviineze.github.io/proyecto-web-peliculas/` y queda registrado en TC11–TC14.
+- La medición desktop continúa debajo del umbral obligatorio ≥95 de Performance y permanece documentada como pendiente de cierre de rendimiento; Accessibility 100 ya cumple el umbral en ambos perfiles.

@@ -393,11 +393,12 @@ Los tres test cases del Segundo Parcial se ejecutaron con **Chrome DevTools → 
 
 | Test Case | Momento | Estado auditado | URL | Fecha | Resultado |
 |---|---|---|---|---|---|
-| [TC11 — Baseline inicial](./test-case-11-lighthouse-baseline.md) | Antes de las features del parcial | GitHub Pages (`release/cuarta-entrega`) | `https://keviineze.github.io/proyecto-web-peliculas/` | 2026-11-26 | 72 / 96 / 100 / 100 → 3 de 4 umbrales ✅ |
-| [TC12 — Post-fetch](./test-case-12-lighthouse-post-fetch.md) | Tras mergear PR #124 (fetch) | commit `0f8d075` en servidor local | `http://localhost:8001/` | 2026-11-27 | 72 / 96 / 100 / 100 → 3 de 4 umbrales ✅ |
-| [TC13 — Post-librería](./test-case-13-lighthouse-post-library.md) | Tras mergear PR #125 (Toastify) | rama `feature/tester-qa-js-testing-suite` + `develop` | `http://localhost:8000/` | 2026-11-27 | 70 / 96 / 100 / 100 → 3 de 4 umbrales ✅ |
+| [TC11 — Baseline inicial](./test-case-11-lighthouse-baseline.md) | Antecedente antes de las features del parcial | GitHub Pages histórico (`release/cuarta-entrega`) | `https://keviineze.github.io/proyecto-web-peliculas/` | 2026-11-26 | Histórico mobile 72 / 96 / 100 / 100 |
+| [TC12 — Post-fetch](./test-case-12-lighthouse-post-fetch.md) | Antecedente tras PR #124 (fetch) | Servidor local, commit `0f8d075` | `http://localhost:8001/` | 2026-11-27 | Histórico mobile 72 / 96 / 100 / 100 |
+| [TC13 — Post-librería](./test-case-13-lighthouse-post-library.md) | Antecedente tras PR #125 (Toastify) | Servidor local, rama de testing | `http://localhost:8000/` | 2026-11-27 | Histórico mobile 70 / 96 / 100 / 100 |
+| Retest vigente RC22 (TC11–TC13) | Estado publicado final | GitHub Pages | `https://keviineze.github.io/proyecto-web-peliculas/` | 2026-11-29 | Mobile 95 / 100 / 100 / 100; Desktop 85 / 100 / 100 / 100 |
 
-> Nota de trazabilidad: el baseline se corrió contra GitHub Pages y los estados post-fetch/post-librería contra un servidor local, porque Pages sigue publicando `release/cuarta-entrega`. Máquina, navegador, preset y red se mantuvieron idénticos; queda documentada la diferencia de origen de servicio en cada test case.
+Los informes vigentes RC22 son reproducibles: [Mobile JSON](./rc22-pages-mobile.report.json), [Mobile HTML](./rc22-pages-mobile.report.html), [Desktop JSON](./rc22-pages-desktop.report.json) y [Desktop HTML](./rc22-pages-desktop.report.html). Las corridas históricas locales 72/72/70 se conservan únicamente como antecedente. El retest público registra Accessibility 100 en ambos perfiles; Performance cumple 95 en mobile pero permanece 85 en desktop, por debajo del umbral obligatorio ≥95.
 
 ## Issues generadas por las auditorías
 
