@@ -94,6 +94,19 @@ describe("Interfaz de catálogo y biblioteca", function () {
     );
   });
 
+  it("genera las opciones únicas de tipo y género ordenadas desde el catálogo", function () {
+    const options = [...document.getElementById("search-filter").options];
+
+    expect(options.map((option) => option.value)).toEqual([
+      "",
+      "Animación y fantasía",
+      "Ciencia ficción",
+      "Misterio y ciencia ficción",
+      "Película",
+      "Serie",
+    ]);
+  });
+
   it("actualiza los resultados al buscar y filtrar desde el formulario", function () {
     const query = document.getElementById("search-query");
     const filter = document.getElementById("search-filter");

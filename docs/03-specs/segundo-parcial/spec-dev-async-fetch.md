@@ -3,7 +3,7 @@
 ## ANTES
 
 ### Fuente de datos
-- **Fuente seleccionada:** Archivo JSON estático local ubicado en `api/data.json`, consumido de forma asíncrona mediante `fetch()`.
+- **Fuente seleccionada:** Archivo JSON estático local ubicado en `api/peliculas.json`, consumido de forma asíncrona mediante `fetch()`.
 - **Justificación técnica:** Permite simular el consumo de una API REST manteniendo el catálogo curado del proyecto (Mini Letterboxd) y evita dependencias de servicios externos durante la evaluación.
 
 ### Diseño de estados y procesamiento
@@ -28,7 +28,7 @@
 ### Evidencia de cierre
 #### Prompt utilizado
 ```text
-Implementa el rol de Desarrollador JS Asíncrono (Fetch & APIs) siguiendo spec-dev-async-fetch.md: crear api/data.json con 6 títulos válidos, js/api/apiService.js con fetch/async-await/try-catch, JSDoc, validación/sanitización, map/filter/reduce y estados loading/success/error integrados con js/script.js y las clases POO.
+Implementa el rol de Desarrollador JS Asíncrono (Fetch & APIs) siguiendo spec-dev-async-fetch.md: crear api/peliculas.json con 6 títulos válidos, js/api/apiService.js con fetch/async-await/try-catch, JSDoc, validación/sanitización, map/filter/reduce y estados loading/success/error integrados con js/script.js y las clases POO.
 ```
 
 #### Ajustes manuales realizados
@@ -37,7 +37,7 @@ Implementa el rol de Desarrollador JS Asíncrono (Fetch & APIs) siguiendo spec-d
 - Se inicializan `catalog` y `library` con instancias vacías seguras si falla la carga, y se muestra una confirmación visible del estado `success` junto al número de títulos cargados.
 
 #### Integración con POO y Storage
-Los ítems obtenidos de `api/data.json` se normalizan y sanitizan en `ApiService`, se instancian con las clases del dominio en `js/models/` y se sincronizan con la persistencia existente en `js/utils/storage.js`, manteniendo compatibilidad con el fixture de Jasmine.
+Los ítems obtenidos de `api/peliculas.json` se normalizan y sanitizan en `ApiService`, se instancian con las clases del dominio en `js/models/` y se sincronizan con la persistencia existente en `js/utils/storage.js`, manteniendo compatibilidad con el fixture de Jasmine.
 
 #### Issues y coordinación
 - Issue asociada: #108
