@@ -6,7 +6,7 @@ Verificar que los controles `Prev`/`Next` del carrusel de destacadas vuelven a d
 
 - **Fecha:** 2026-11-30
 - **Observación:** [RC37 — PR #129](https://github.com/keviineze/proyecto-web-peliculas/pull/129#discussion_r4741054030)
-- **Ramas:** `fix/rc36-37` ([PR #148](https://github.com/keviineze/proyecto-web-peliculas/pull/148)), `fix/rc37-38` ([PR #150](https://github.com/keviineze/proyecto-web-peliculas/pull/150), retest público y corrección de CLS) y `fix/rc37-retest-final` (retest público final)
+- **Ramas:** `fix/rc36-37` ([PR #148](https://github.com/keviineze/proyecto-web-peliculas/pull/148)), `fix/rc37-38` ([PR #150](https://github.com/keviineze/proyecto-web-peliculas/pull/150), retest público y corrección de CLS) y `fix/rc40` ([PR #153](https://github.com/keviineze/proyecto-web-peliculas/pull/153), retest público final integrado mediante PR). El commit [`dba4a03`](https://github.com/keviineze/proyecto-web-peliculas/commit/dba4a03d101843830dbab510bc4e3d1e8682a030) (`fix/rc37-retest-final`, issue [#152](https://github.com/keviineze/proyecto-web-peliculas/issues/152)) ingresó directamente a `release/segundo-parcial` sin PR; RC40 registra ese desvío de GitFlow y la evidencia vigente se reintegra por la PR de `fix/rc40`
 - **Herramientas:** Jasmine 5.10.0, Puppeteer (Chrome headless), Lighthouse 12.8.2
 - **Estado:** PASS
 
@@ -68,10 +68,10 @@ Corrección en `css/bootstrap-overrides.css`: `min-height: max(380px, calc(clamp
 | Alto del carrusel con slides          | 426.8 px | 430 px |
 | CLS                                   | 0.141   | 0.004   |
 
-## Retest público final posterior al merge de la PR #150
+## Retest público final (integrado por la PR de `fix/rc40`)
 
-- **Deploy auditado:** commit `d1e457f` (merge de la [PR #150](https://github.com/keviineze/proyecto-web-peliculas/pull/150) en `release/segundo-parcial`). `index.html`, `js/script.js`, `css/bootstrap-compatible.css` y `css/bootstrap-overrides.css` publicados son idénticos a los del repositorio.
-- **Fecha:** 2026-11-30, Lighthouse 12.8.2, Chrome headless. Tres ejecuciones por perfil; se versiona el informe de la mediana.
+- **Deploy auditado:** commit `95df849` de `release/segundo-parcial`, que contiene las correcciones de código de las PR [#148](https://github.com/keviineze/proyecto-web-peliculas/pull/148) y [#150](https://github.com/keviineze/proyecto-web-peliculas/pull/150). `index.html`, `js/script.js`, `css/bootstrap-compatible.css` y `css/bootstrap-overrides.css` publicados son idénticos a los del repositorio.
+- **Fecha:** 2026-11-30 20:00 UTC, Lighthouse 12.8.2, Chrome headless. Tres ejecuciones por perfil; se versiona el informe de la mediana. Esta ejecución reemplaza los informes que ingresaron por el commit directo `dba4a03`, de modo que la evidencia vigente se integra mediante PR.
 
 | Perfil                     | Ejecución 1     | Ejecución 2     | Ejecución 3     | Mediana (Perf/Acc/BP/SEO) | CLS   |
 | -------------------------- | --------------- | --------------- | --------------- | ------------------------- | ----: |
@@ -105,4 +105,4 @@ Informes: [Desktop JSON](./rc37-local-desktop.report.json) · [Desktop HTML](./r
 
 ## Cierre RC37
 
-Las flechas del carrusel y el ícono del menú móvil se dibujan con el verde de marca y sombra de contraste; ambos controles avanzan y retroceden (incluido el recorrido circular y el uso por teclado), la suite Jasmine queda en 111 specs sin fallos. El retest público final sobre GitHub Pages, posterior al merge de la PR #150, registra medianas **Desktop 100/100/100/100** y **Mobile 100/100/100/100**; el retest previo a la corrección de CLS (Desktop 95, Mobile 100) se conserva como antecedente.
+Las flechas del carrusel y el ícono del menú móvil se dibujan con el verde de marca y sombra de contraste; ambos controles avanzan y retroceden (incluido el recorrido circular y el uso por teclado), la suite Jasmine queda en 111 specs sin fallos. El retest público final sobre GitHub Pages, ejecutado sobre el código de la PR #150 e integrado mediante la PR #153 (`fix/rc40`), registra medianas **Desktop 100/100/100/100** y **Mobile 100/100/100/100**; el retest previo a la corrección de CLS (Desktop 95, Mobile 100) se conserva como antecedente.

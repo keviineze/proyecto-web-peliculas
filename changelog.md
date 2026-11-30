@@ -42,7 +42,9 @@ Este archivo se actualiza con cada Pull Request para registrar avances y correcc
 
 - [fix/rc37-38] **fix rc 31, 37 y 38** | Issue [#151](https://github.com/keviineze/proyecto-web-peliculas/issues/151) | [PR #150](https://github.com/keviineze/proyecto-web-peliculas/pull/150) | @GonzaloBarbano (Coordinador / DevOps)
 
-- [fix/rc37-retest-final] **fix rc 37 retest final** | Issue [#152](https://github.com/keviineze/proyecto-web-peliculas/issues/153) | [PR #153](https://github.com/keviineze/proyecto-web-peliculas/pull/152) | @GonzaloBarbano (Coordinador / DevOps)
+- [fix/rc37-retest-final] **fix rc 37 retest final** | Issue [#152](https://github.com/keviineze/proyecto-web-peliculas/issues/152) | Sin PR: commit directo [dba4a03](https://github.com/keviineze/proyecto-web-peliculas/commit/dba4a03d101843830dbab510bc4e3d1e8682a030) en `release/segundo-parcial` (desvío de GitFlow registrado en RC40) | @GonzaloBarbano (Coordinador / DevOps)
+
+- [fix/rc40] **fix rc 39 y 40** | Issue [#154](https://github.com/keviineze/proyecto-web-peliculas/issues/154) | [PR #153](https://github.com/keviineze/proyecto-web-peliculas/pull/153) | @GonzaloBarbano (Coordinador / DevOps)
 
 ## [Release Cuarta Entrega] - 2026-11-22
 
