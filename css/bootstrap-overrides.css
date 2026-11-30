@@ -177,7 +177,9 @@ main > div.row {
 .featured-carousel .carousel-inner {
   width: calc(100% - 8rem);
   max-width: 740px;
-  min-height: 380px;
+  /* Reserva el alto real del slide (imagen clamp + caption de ~105px) antes
+     de que el fetch lo renderice; evita el CLS de 0.14 en desktop ≥860px. */
+  min-height: max(380px, calc(clamp(200px, 32vw, 320px) + 110px));
   margin: 0 auto;
   overflow: hidden;
   border: 1px solid var(--color-border);
