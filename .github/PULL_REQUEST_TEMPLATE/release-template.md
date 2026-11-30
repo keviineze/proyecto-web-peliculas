@@ -43,7 +43,7 @@ Se incorporaron:
 - `js/utils/notifications.js` → Wrapper de notificaciones Toastify-js.
 - `js/test/api.spec.js` → Pruebas de éxito y error de fetch.
 - `js/test/library.spec.js` → Pruebas de la librería externa.
-- `js/test/test-runner.html` → Ejecución de las 109 specs verificadas.
+- `js/test/test-runner.html` → Ejecución de las 111 specs verificadas.
 - `docs/03-specs/segundo-parcial/` → Especificaciones de los roles.
 - `docs/04-testing/test-case-11-lighthouse-baseline.md` → Auditoría inicial.
 - `docs/04-testing/test-case-12-lighthouse-post-fetch.md` → Auditoría post-fetch.
@@ -55,7 +55,7 @@ Se incorporaron:
 
 ## 🧪 Resultados de validación
 
-- **Jasmine:** 109 specs PASS / 0 specs FAIL (Jasmine 5.10.0).
+- **Jasmine:** 111 specs PASS / 0 specs FAIL (Jasmine 5.10.0).
 - **Lighthouse baseline:** Performance 72; Accessibility 96; Best Practices 100; SEO 100.
 - **Lighthouse post-fetch:** Performance 72; Accessibility 96; Best Practices 100; SEO 100.
 - **Lighthouse post-librería:** Performance 70; Accessibility 96; Best Practices 100; SEO 100.
