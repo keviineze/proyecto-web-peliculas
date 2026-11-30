@@ -182,7 +182,7 @@ El Segundo Parcial está integrado en la rama `release/segundo-parcial`. La apli
 ### Validación del Segundo Parcial
 
 - Jasmine: 109 specs PASS / 0 FAIL (ejecución local 2026-11-29).
-- Lighthouse final móvil sobre GitHub Pages: 95 Performance, 100 Accessibility, 100 Best Practices y 100 SEO. [Informe JSON RC22](docs/04-testing/rc22-pages-mobile.report.json) · [Informe HTML RC22](docs/04-testing/rc22-pages-mobile.report.html).
-- Lighthouse final desktop sobre GitHub Pages: 85 Performance, 100 Accessibility, 100 Best Practices y 100 SEO. [Informe JSON RC22](docs/04-testing/rc22-pages-desktop.report.json) · [Informe HTML RC22](docs/04-testing/rc22-pages-desktop.report.html).
-- El retest público vigente fue publicado el 2026-11-29 sobre `https://keviineze.github.io/proyecto-web-peliculas/` y queda registrado en TC11–TC14.
-- La medición desktop continúa debajo del umbral obligatorio ≥95 de Performance y permanece documentada como pendiente de cierre de rendimiento; Accessibility 100 ya cumple el umbral en ambos perfiles.
+- Lighthouse final móvil sobre GitHub Pages: 95 o más Performance, 100 Accessibility, 100 Best Practices y 100 SEO. El retest vigente a 390 px registró 100/100/100/100. [Informe JSON RC35](docs/04-testing/rc35-post-144-mobile-390.report.json) · [Informe HTML RC35](docs/04-testing/rc35-post-144-mobile-390.report.html).
+- Lighthouse final desktop sobre GitHub Pages: 95 o más Performance, 100 Accessibility, 100 Best Practices y 100 SEO. El retest vigente a 1366 px registró 100/100/100/100. [Informe JSON RC35](docs/04-testing/rc35-post-144-desktop-1366.report.json) · [Informe HTML RC35](docs/04-testing/rc35-post-144-desktop-1366.report.html).
+- El retest público vigente fue publicado el 2026-11-30 sobre `https://keviineze.github.io/proyecto-web-peliculas/` y quedó registrado en TC11–TC15. La medición desktop histórica RC22 de 85 Performance se conserva únicamente como antecedente en [test-case-14](docs/04-testing/test-case-14-lighthouse-post-rc6.md).
+- Los perfiles móvil y desktop cumplen los cuatro umbrales vigentes, con 95 o más en Performance y 100 en Accessibility, Best Practices y SEO.

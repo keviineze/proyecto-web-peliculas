@@ -23,7 +23,7 @@ Las cinco referencias indicadas son verificables en GitHub:
 - [PR #134](https://github.com/keviineze/proyecto-web-peliculas/pull/134), rama `fix/rc5-10`, mergeada sobre `release/segundo-parcial`.
 - [PR #136](https://github.com/keviineze/proyecto-web-peliculas/pull/136), rama `fix/rc13-a-19`, mergeada sobre `release/segundo-parcial`.
 
-La referencia [#137](https://github.com/keviineze/proyecto-web-peliculas/issues/137) corresponde a una **issue**, no a una PR. No existe ninguna referencia pública válida identificada como PR/issue #144.
+La referencia [#137](https://github.com/keviineze/proyecto-web-peliculas/issues/137) corresponde a una **issue**, no a una PR. La PR [#144](https://github.com/keviineze/proyecto-web-peliculas/pull/144) es posterior al alcance de RC11 y sí está disponible y mergeada en `release/segundo-parcial`; no modifica el conjunto de las cinco PR revisadas.
 
 ## Registro de revisión
 
