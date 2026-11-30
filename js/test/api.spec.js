@@ -79,7 +79,7 @@ describe("ApiService", function () {
         fakeResponse(RAW_CATALOG),
       );
       await ApiService.fetchCatalog();
-      expect(fetchSpy).toHaveBeenCalledWith("api/data.json", {
+      expect(fetchSpy).toHaveBeenCalledWith("api/peliculas.json", {
         headers: { Accept: "application/json" },
       });
     });
@@ -313,5 +313,24 @@ describe("ApiService", function () {
       expect(retry).toHaveBeenCalledTimes(1);
       expect(fetchSpy).toHaveBeenCalledTimes(2);
     });
+  });
+
+  it("debe disponer de un artefacto minificado de apiService", async function () {
+    const [minResponse, sourceResponse] = await Promise.all([
+      fetch("/js/api/apiService.min.js"),
+      fetch("/js/api/apiService.js"),
+    ]);
+    expect(minResponse.ok).toBeTrue();
+    expect(sourceResponse.ok).toBeTrue();
+
+    const [minified, source] = await Promise.all([
+      minResponse.text(),
+      sourceResponse.text(),
+    ]);
+
+    expect(minified.length).toBeLessThan(source.length);
+    expect(minified).toContain("export class ApiService");
+    expect(minified).toContain('"api/peliculas.json"');
+    expect(minified).not.toContain("api/data.json");
   });
 });

@@ -2,7 +2,7 @@ import { Catalog } from "./models/Catalog.js";
 import { Library } from "./models/Library.js";
 import { LibraryStorage } from "./utils/libraryStorage.js";
 import { ListExport } from "./utils/listExport.js";
-import { ApiService } from "./api/apiService.js";
+import { ApiService } from "./api/apiService.min.js";
 import { showToast } from "./utils/notifications.js";
 
 const FEEDBACK_TIMEOUT_MS = 4000;
@@ -32,6 +32,7 @@ export function initializeApp({ loadCatalog = loadCatalogFromApi } = {}) {
 
 function renderCatalogInterface() {
   const contents = catalog.getAll();
+  renderCatalogFilters(contents);
   renderCatalog(contents);
   renderFeaturedCarousel(contents);
   renderLibrary();
@@ -44,6 +45,35 @@ function renderCatalogInterface() {
     searchForm ? searchForm.elements.filter.value : "",
     contents.length,
   );
+}
+
+function renderCatalogFilters(contents) {
+  const filter = document.getElementById("search-filter");
+  if (!filter) {
+    return;
+  }
+
+  const selectedValue = filter.value;
+  const options = [
+    ...new Set(
+      contents.flatMap((content) => [
+        content.getType(),
+        ...content.getGenres(),
+      ]),
+    ),
+  ].sort((left, right) => left.localeCompare(right, "es"));
+
+  const defaultOption = createElement("option", "", "Todos");
+  defaultOption.value = "";
+  filter.replaceChildren(
+    defaultOption,
+    ...options.map((value) => {
+      const option = createElement("option", "", value);
+      option.value = value;
+      return option;
+    }),
+  );
+  filter.value = options.includes(selectedValue) ? selectedValue : "";
 }
 
 function loadCatalogFromApi() {
@@ -106,6 +136,38 @@ function configureEvents() {
 }
 
 function handleClick(event) {
+  const navbarToggler = event.target.closest("[data-bs-toggle='collapse']");
+  if (navbarToggler) {
+    const target = document.querySelector(navbarToggler.dataset.bsTarget);
+    if (target) {
+      event.preventDefault();
+      target.classList.toggle("show");
+      navbarToggler.setAttribute(
+        "aria-expanded",
+        String(target.classList.contains("show")),
+      );
+    }
+    return;
+  }
+
+  const carouselControl = event.target.closest("[data-bs-slide]");
+  if (carouselControl) {
+    event.preventDefault();
+    const carousel = document.querySelector("#featured-carousel");
+    const items = [...(carousel?.querySelectorAll(".carousel-item") ?? [])];
+    if (items.length) {
+      const activeIndex = items.findIndex((item) =>
+        item.classList.contains("active"),
+      );
+      const direction = carouselControl.dataset.bsSlide === "next" ? 1 : -1;
+      const nextIndex = (activeIndex + direction + items.length) % items.length;
+      items.forEach((item, index) =>
+        item.classList.toggle("active", index === nextIndex),
+      );
+    }
+    return;
+  }
+
   const listFilter = event.target.closest("[data-list-filter]");
   if (listFilter) {
     event.preventDefault();
@@ -232,8 +294,8 @@ function toggleFavorite(titleId) {
   if (result.ok) {
     const isFavorite = library.findEntry(titleId)?.getIsFavorite() ?? false;
     const message = isFavorite
-      ? `${content.getTitle()} se agregó a Mi Lista.`
-      : `${content.getTitle()} se quitó de Mi Lista.`;
+      ? `${content.getTitle()} se agregó a Favoritos.`
+      : `${content.getTitle()} se quitó de Favoritos.`;
     renderMessage(
       document.getElementById("library-feedback"),
       message,
@@ -394,8 +456,13 @@ function renderFeaturedCarousel(contents) {
       const image = createElement("img", "featured-slide-image");
       image.src = content.getImage();
       image.alt = content.getImageAlt() || content.getTitle();
-      image.loading = "lazy";
+      image.width = 640;
+      image.height = 360;
+      image.loading = index === 0 ? "eager" : "lazy";
       image.decoding = "async";
+      if (index === 0) {
+        image.fetchPriority = "high";
+      }
 
       const caption = createElement("div", "featured-slide-caption");
       caption.append(
@@ -421,6 +488,8 @@ function createCatalogCard(content) {
   const image = createElement("img");
   image.src = content.getImage();
   image.alt = content.getImageAlt() || content.getTitle();
+  image.width = 640;
+  image.height = 400;
   image.loading = "lazy";
   image.decoding = "async";
 

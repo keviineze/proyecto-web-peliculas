@@ -19,12 +19,31 @@
     <div id="test-app-fixture" hidden>
       <main>
         <p id="library-feedback" hidden></p>
-        <div id="featured-carousel"><div class="carousel-inner"></div></div>
+        <div id="featured-carousel" class="carousel featured-carousel">
+          <div class="carousel-inner"></div>
+          <button
+            class="carousel-control-prev"
+            type="button"
+            data-bs-target="#featured-carousel"
+            data-bs-slide="prev"
+            aria-label="Película anterior"
+          >
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+          </button>
+          <button
+            class="carousel-control-next"
+            type="button"
+            data-bs-target="#featured-carousel"
+            data-bs-slide="next"
+            aria-label="Película siguiente"
+          >
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+          </button>
+        </div>
         <form id="search-form">
           <input id="search-query" name="query" type="search" />
           <select id="search-filter" name="filter">
             <option value="">Todos</option>
-            <option value="Serie">Serie</option>
           </select>
           <button type="submit">Buscar</button>
           <button type="button" data-action="clear-search">Limpiar</button>

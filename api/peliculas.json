@@ -8,7 +8,7 @@
     "initialStatus": "pending",
     "description": "Un grupo de exploradores busca un nuevo hogar para la humanidad más allá de las estrellas.",
     "extra": "Duración: 169 minutos",
-    "image": "assets/images/interestellar-2.jpeg",
+    "image": "assets/images/interestellar-2.webp",
     "imageAlt": "Paisaje montañoso de la película Interstellar"
   },
   {
@@ -20,7 +20,7 @@
     "initialStatus": "watched",
     "description": "Chihiro entra en un mundo de espíritus y debe encontrar el valor para recuperar a sus padres.",
     "extra": "Duración: 125 minutos",
-    "image": "assets/images/chihiro.jpeg",
+    "image": "assets/images/chihiro.webp",
     "imageAlt": "Chihiro frente a los edificios iluminados del mundo de los espíritus"
   },
   {
@@ -32,7 +32,7 @@
     "initialStatus": "pending",
     "description": "Cuatro familias buscan respuestas cuando la desaparición de un niño revela un misterio temporal.",
     "extra": "Temporadas: 3",
-    "image": "assets/images/dark.jpeg",
+    "image": "assets/images/dark.webp",
     "imageAlt": "Paisaje de una ciudad nocturna para representar una serie de misterio"
   },
   {

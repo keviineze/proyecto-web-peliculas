@@ -8,7 +8,7 @@ export class ApiService {
    * @returns {Promise<object[]>} Sanitized catalog records.
    * @throws {Error} When the response is not successful or the payload is invalid.
    */
-  static async fetchCatalog(endpoint = "api/data.json") {
+  static async fetchCatalog(endpoint = "api/peliculas.json") {
     let response;
     try {
       response = await fetch(endpoint, {
@@ -125,7 +125,9 @@ export class ApiService {
    * @returns {object[]} Matching items.
    */
   static filterByCategory(items, category) {
-    const normalized = String(category ?? "").trim().toLocaleLowerCase("es");
+    const normalized = String(category ?? "")
+      .trim()
+      .toLocaleLowerCase("es");
     if (!normalized) {
       return Array.isArray(items) ? [...items] : [];
     }
@@ -177,7 +179,7 @@ export class ApiService {
    * @param {string} endpoint JSON resource URL.
    * @returns {Promise<object[]>} Sanitized catalog records.
    */
-  fetchCatalog(endpoint = "api/data.json") {
+  fetchCatalog(endpoint = "api/peliculas.json") {
     return ApiService.fetchCatalog(endpoint);
   }
 
@@ -249,20 +251,11 @@ export class ApiService {
     container.append(text, button);
   }
 
-  /** @type {typeof ApiService.showLoading} */
   showLoading(container) {
     ApiService.showLoading(container);
   }
 
-  /** @type {typeof ApiService.hideLoading} */
-  hideLoading(container) {
-    ApiService.hideLoading(container);
-  }
-
-  /** @type {typeof ApiService.showError} */
   showError(container, message, retry) {
     ApiService.showError(container, message, retry);
   }
 }
-
-export default ApiService;

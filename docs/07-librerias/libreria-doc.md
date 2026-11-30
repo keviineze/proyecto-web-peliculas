@@ -17,8 +17,12 @@ cuando la librería no está disponible, como ocurre en el runner Jasmine.
 
 ## Instalación vía CDN
 
-El CSS se carga en el `<head>` y el JavaScript usa `defer` para no bloquear el
-parseo del documento:
+El CSS se carga de forma no bloqueante: usa `media="print"` hasta que termina
+la descarga y, al cargar, cambia a `media="all"`. El bloque `<noscript>` conserva
+una hoja estándar si JavaScript está deshabilitado. Ambos enlaces preservan SRI
+y `crossorigin="anonymous"`. El JavaScript usa `defer` para no bloquear el
+parseo del documento. Esta optimización responde al hallazgo de render-blocking
+de Toastify en TC13 (Issue #127).
 
 ```html
 <link
@@ -26,7 +30,17 @@ parseo del documento:
   href="https://cdn.jsdelivr.net/npm/toastify-js@1.12.0/src/toastify.min.css"
   integrity="sha384-GSJP6bR4yv1SbLGhL+ntxb4LDi6RC5j8eM8OAh5lwPYdvj9cflIWJiFZdAFr2gyP"
   crossorigin="anonymous"
+  media="print"
+  onload="this.media='all'"
 />
+<noscript>
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/toastify-js@1.12.0/src/toastify.min.css"
+    integrity="sha384-GSJP6bR4yv1SbLGhL+ntxb4LDi6RC5j8eM8OAh5lwPYdvj9cflIWJiFZdAFr2gyP"
+    crossorigin="anonymous"
+  />
+</noscript>
 <script
   defer
   src="https://cdn.jsdelivr.net/npm/toastify-js@1.12.0/src/toastify.min.js"
@@ -41,14 +55,14 @@ La aplicación encapsula la llamada global en `js/utils/notifications.js`.
 
 ## Ejemplos usados en el proyecto
 
-### Agregar o quitar un título de Mi Lista
+### Agregar o quitar un título de Favoritos
 
 En `js/script.js`, el aviso refleja el título y la acción confirmada:
 
 ```js
 const message = isFavorite
-  ? `${content.getTitle()} se agregó a Mi Lista.`
-  : `${content.getTitle()} se quitó de Mi Lista.`;
+  ? `${content.getTitle()} se agregó a Favoritos.`
+  : `${content.getTitle()} se quitó de Favoritos.`;
 renderMessage(document.getElementById("library-feedback"), message, "success");
 showToast(message, "success");
 ```

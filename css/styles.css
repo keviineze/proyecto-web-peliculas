@@ -171,12 +171,6 @@ aside section + section {
   margin-top: var(--space-6);
 }
 
-#catalogo > div {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: var(--space-3);
-}
-
 main > div + section,
 main > section + section,
 main > section + div {

@@ -22,15 +22,50 @@ describe("showToast (librería externa Toastify)", function () {
   });
 
   describe("inicialización", function () {
-    it("debe disponer de la librería Toastify cargada vía CDN en index.html", async function () {
+    it("debe precargar el catálogo y disponer de Toastify vía CDN", async function () {
       const response = await fetch("index.html");
       const html = await response.text();
       const toastifyTag = html.match(/<script[^>]*toastify\.min\.js[^>]*>/i);
+      const documentHtml = new DOMParser().parseFromString(html, "text/html");
+      const toastifyCssTag = documentHtml.querySelector(
+        'link[rel="preload"][as="style"][media="print"][href*="toastify.min.css"]',
+      );
       expect(toastifyTag).not.toBeNull();
       expect(toastifyTag[0]).toContain("defer");
       expect(toastifyTag[0]).toContain("integrity=");
       expect(toastifyTag[0]).toContain('crossorigin="anonymous"');
-      expect(html).toContain("toastify.min.css");
+      expect(toastifyCssTag).not.toBeNull();
+      expect(toastifyCssTag.getAttribute("integrity")).toContain("sha384-");
+      expect(toastifyCssTag.getAttribute("crossorigin")).toBe("anonymous");
+      expect(html).toMatch(
+        /<noscript>[\s\S]*<link(?=[^>]*toastify\.min\.css)[^>]*>[\s\S]*<\/noscript>/i,
+      );
+      expect(
+        documentHtml.querySelector(
+          'link[rel="preload"][as="fetch"][href="api/peliculas.json"][crossorigin]',
+        ),
+      ).not.toBeNull();
+      expect(
+        documentHtml.querySelector(
+          'link[rel="preload"][as="image"][href="assets/images/interestellar-2.jpeg"]',
+        ),
+      ).toBeNull();
+    });
+
+    it("debe exponer los resultados del catálogo como una región accesible", async function () {
+      const response = await fetch("index.html");
+      const documentHtml = new DOMParser().parseFromString(
+        await response.text(),
+        "text/html",
+      );
+      const results = documentHtml.querySelector(".catalog-grid");
+
+      expect(results).not.toBeNull();
+      expect(results.getAttribute("role")).toBe("region");
+      expect(results.getAttribute("aria-live")).toBe("polite");
+      expect(results.getAttribute("aria-label")).toBe(
+        "Resultados del catálogo",
+      );
     });
 
     it("debe inicializar el wrapper sin errores de consola", function () {
@@ -139,14 +174,14 @@ describe("showToast (librería externa Toastify)", function () {
       favoriteButton.type = "button";
       favoriteButton.setAttribute("data-action", "toggle-favorite");
       favoriteButton.dataset.titleId = "interstellar";
-      favoriteButton.textContent = "Mi Lista";
+      favoriteButton.textContent = "Favoritos";
       favoriteButton.addEventListener("click", function (event) {
         // Detiene la propagación para que el handler global registrado por
         // script.spec.js (si está cargado) no procese el botón de prueba.
         event.stopPropagation();
         feedback.hidden = false;
-        feedback.textContent = "Interstellar se agregó a Mi Lista.";
-        showToast("Interstellar se agregó a Mi Lista.", "success");
+        feedback.textContent = "Interstellar se agregó a Favoritos.";
+        showToast("Interstellar se agregó a Favoritos.", "success");
       });
       document.body.append(favoriteButton);
     });
@@ -161,12 +196,12 @@ describe("showToast (librería externa Toastify)", function () {
       }
     });
 
-    it("debe notificar por toast al actualizar un título en Mi Lista", function () {
+    it("debe notificar por toast al actualizar un título en Favoritos", function () {
       favoriteButton.click();
       expect(toastifySpy).toHaveBeenCalledTimes(1);
-      expect(capturedOptions[0].text).toContain("Mi Lista");
+      expect(capturedOptions[0].text).toContain("Favoritos");
       expect(feedback.hidden).toBe(false);
-      expect(feedback.textContent).toContain("Mi Lista");
+      expect(feedback.textContent).toContain("Favoritos");
     });
 
     it("debe mantener la interfaz funcional cuando Toastify no está cargado", function () {
@@ -175,7 +210,7 @@ describe("showToast (librería externa Toastify)", function () {
         favoriteButton.click();
       }).not.toThrow();
       expect(feedback.hidden).toBe(false);
-      expect(feedback.textContent).toContain("Mi Lista");
+      expect(feedback.textContent).toContain("Favoritos");
     });
   });
 });
