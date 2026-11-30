@@ -147,10 +147,11 @@ completos, listos para pegar.
 
 ### 2. Resumen de resultados
 
-- **Tests:** **109 specs PASS / 0 specs FAIL** (Jasmine 5.10.0). Captura vigente: `js/test/capturas/captura-runner-109-specs.jpeg` si está disponible; si no, la evidencia vigente es el runner y `js/test/testing-doc.md`.
+- **Tests:** **111 specs PASS / 0 specs FAIL** (Jasmine 5.10.0), incluidas las dos regresiones RC37 del carrusel. Captura vigente: `js/test/capturas/captura-runner-111-specs.png`; el detalle se documenta en `js/test/testing-doc.md`. El cierre original de esta spec registró 109 specs.
 - **Lighthouse histórico RC11:** TC11–TC13 comenzaron con Performance 72/72/70 y Accessibility 96. Estas mediciones se mantienen como evidencia histórica, no como estado final publicado.
-- **Lighthouse vigente RC22:** Mobile 95/100/100/100 y Desktop 85/100/100/100. Esta medición pública previa quedó registrada como histórico; fue reemplazada por el retest público RC24.
-- **Lighthouse público RC24:** Retest vigente sobre GitHub Pages con mediana desktop 95/100/100/100 y móvil 95/100/100/100.
+- **Lighthouse histórico RC22:** Mobile 95/100/100/100 y Desktop 85/100/100/100. Esta medición pública previa quedó registrada como histórico; fue reemplazada por el retest público RC24.
+- **Lighthouse público RC24:** retest sobre GitHub Pages con mediana desktop 95/100/100/100 y móvil 95/100/100/100, conservado como antecedente.
+- **Lighthouse público RC37 (vigente):** retest final sobre GitHub Pages posterior a la PR #150, con mediana desktop 100/100/100/100 y móvil 100/100/100/100 ([Test Case 16](../../04-testing/test-case-16-rc37-carousel-controls.md)).
 - **Estado de cierre:** las cuatro categorías cumplen ≥95 en la medición pública vigente. No queda pendiente el requisito público de rendimiento.
 
 ### 3. Issues reportadas
@@ -160,7 +161,7 @@ completos, listos para pegar.
   - [#103](https://github.com/keviineze/proyecto-web-peliculas/issues/103) → @GonzaloBarbano (imágenes/LCP) — cerrada el 2026-11-27; el retest público RC24 de 2026-11-29 demuestra Desktop 95 y Mobile 95 en Performance.
   - [#104](https://github.com/keviineze/proyecto-web-peliculas/issues/104) → @GonzaloBarbano (CLS 0.71) — cerrada el 2026-11-27; el cierre queda respaldado por el retest público vigente.
   - [#105](https://github.com/keviineze/proyecto-web-peliculas/issues/105) → @GonzaloBarbano (render-blocking + CSS/JS sin usar) — cerrada el 2026-11-27; el cierre queda respaldado por el retest público vigente.
-  - [#106](https://github.com/keviineze/proyecto-web-peliculas/issues/106) → @GonzaloBarbano (contraste) — cerrada el 2026-11-27; histórico Accessibility 96 en TC11–TC13, retest vigente RC22 Accessibility 100 en ambos perfiles.
+  - [#106](https://github.com/keviineze/proyecto-web-peliculas/issues/106) → @GonzaloBarbano (contraste) — cerrada el 2026-11-27; histórico Accessibility 96 en TC11–TC13, retest RC22 Accessibility 100 en ambos perfiles, confirmado por el retest público vigente RC37 (Accessibility 100 en desktop y mobile).
   - [#126](https://github.com/keviineze/proyecto-web-peliculas/issues/126) → @Davidsoria99 — JS agregado por fetch (63 KiB por minificar, 97 KiB sin usar, 2 tareas largas) — TC12.
   - [#127](https://github.com/keviineze/proyecto-web-peliculas/issues/127) → @Davidsoria99 — CSS de Toastify en render-blocking (+150 ms) — TC13.
 - La issue de tarea [#102](https://github.com/keviineze/proyecto-web-peliculas/issues/102) figura **CLOSED** en GitHub desde el 2026-11-29. La reapertura temporal del 2026-11-27 quedó resuelta al completar y cerrar la trazabilidad del rol.

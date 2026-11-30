@@ -53,7 +53,7 @@ Informes reproducibles:
 - [Desktop HTML](./rc22-pages-desktop.report.html)
 - [Desktop JSON](./rc22-pages-desktop.report.json)
 
-Los informes RC22 se conservan como medición histórica: el Performance desktop de 85 no debe presentarse como estado final. El retest vigente posterior registra 95/100/100/100 en desktop y los resultados posteriores a la corrección RC35 están documentados en el [Test Case 15](./test-case-15-responsive-post-144.md).
+Los informes RC22 se conservan como medición histórica: el Performance desktop de 85 no debe presentarse como estado final. El retest RC24 registró 95/100/100/100 en desktop; los resultados posteriores a la corrección RC35 están documentados en el [Test Case 15](./test-case-15-responsive-post-144.md) y el retest público vigente RC37 (Desktop 100/100/100/100, Mobile 100/100/100/100) en el [Test Case 16](./test-case-16-rc37-carousel-controls.md).
 
 ## Cierre documentado de la issue #106
 

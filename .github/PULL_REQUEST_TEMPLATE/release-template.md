@@ -59,6 +59,7 @@ Se incorporaron:
 - **Lighthouse baseline:** Performance 72; Accessibility 96; Best Practices 100; SEO 100.
 - **Lighthouse post-fetch:** Performance 72; Accessibility 96; Best Practices 100; SEO 100.
 - **Lighthouse post-librería:** Performance 70; Accessibility 96; Best Practices 100; SEO 100.
+- **Lighthouse final (GitHub Pages, RC37):** Desktop 100/100/100/100; Mobile 100/100/100/100 (mediana de 3 ejecuciones, `docs/04-testing/test-case-16-rc37-carousel-controls.md`).
 
 Las evidencias, capturas y observaciones fueron registradas en `docs/04-testing/`.
 
@@ -81,7 +82,7 @@ Las evidencias, capturas y observaciones fueron registradas en `docs/04-testing/
 - [x] Se completó correctamente el archivo `changelog.md`.
 - [x] Se revisaron los comentarios de revisión en cada PR individual.
 - [x] Las funcionalidades del Segundo Parcial fueron integradas y probadas.
-- [ ] Esta Pull Request se realiza desde `release/segundo-parcial` hacia `master`.
+- [x] Esta Pull Request se realiza desde `release/segundo-parcial` hacia `master`.
 - [x] Se publicó la notificación en el canal de comunicación del curso con el enlace efectivo de esta PR.
 
 ---
@@ -107,6 +108,8 @@ Usaremos los siguientes emojis durante la revisión:
 
 ## Correcciones de revisión por IA
 
-- **RC11:** revisión completada y trazable en [`docs/04-testing/rc11-ai-review.md`](docs/04-testing/rc11-ai-review.md). Se revisaron las PR [#130](https://github.com/keviineze/proyecto-web-peliculas/pull/130), [#132](https://github.com/keviineze/proyecto-web-peliculas/pull/132), [#133](https://github.com/keviineze/proyecto-web-peliculas/pull/133), [#134](https://github.com/keviineze/proyecto-web-peliculas/pull/134) y [#136](https://github.com/keviineze/proyecto-web-peliculas/pull/136). No quedan afirmaciones de fuentes inaccesibles ni hallazgos pendientes dentro de ese alcance.
-- **RC24/RC25:** retest público vigente con 95 Performance en desktop y mobile, 100 Accessibility, 100 Best Practices y 100 SEO. Desktop 85 queda registrado como histórico RC22, no como resultado final.
+- **RC11:** revisión completada y trazable en [`docs/04-testing/rc11-ai-review.md`](https://github.com/keviineze/proyecto-web-peliculas/blob/release/segundo-parcial/docs/04-testing/rc11-ai-review.md). Se revisaron las PR [#130](https://github.com/keviineze/proyecto-web-peliculas/pull/130), [#132](https://github.com/keviineze/proyecto-web-peliculas/pull/132), [#133](https://github.com/keviineze/proyecto-web-peliculas/pull/133), [#134](https://github.com/keviineze/proyecto-web-peliculas/pull/134) y [#136](https://github.com/keviineze/proyecto-web-peliculas/pull/136). No quedan afirmaciones de fuentes inaccesibles ni hallazgos pendientes dentro de ese alcance.
+- **RC24/RC25:** retest público con 95 Performance en desktop y mobile, 100 Accessibility, 100 Best Practices y 100 SEO, conservado como antecedente del retest vigente RC37. Desktop 85 queda registrado como histórico RC22, no como resultado final.
 - **RC35/RC36:** retest posterior al merge de [#144](https://github.com/keviineze/proyecto-web-peliculas/pull/144) documentado en 360/768/1024 px y la trazabilidad RC11 se conserva con las referencias reales.
+- **RC31/RC38:** las entradas de `changelog.md` de las PR [#142](https://github.com/keviineze/proyecto-web-peliculas/pull/142) y [#138](https://github.com/keviineze/proyecto-web-peliculas/pull/138) reproducen carácter por carácter los títulos reales de GitHub con la trazabilidad mínima (rama, título, issue, PR, autor y rol).
+- **RC37:** flechas del carrusel e ícono del menú móvil restaurados ([#148](https://github.com/keviineze/proyecto-web-peliculas/pull/148)), CLS desktop corregido de 0.141 a 0.004 ([#150](https://github.com/keviineze/proyecto-web-peliculas/pull/150)) y retest público final Desktop 100/100/100/100 y Mobile 100/100/100/100, documentado en `docs/04-testing/test-case-16-rc37-carousel-controls.md`.

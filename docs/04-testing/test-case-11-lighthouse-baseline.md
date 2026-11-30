@@ -4,7 +4,7 @@
 
 - **Fecha de ejecución:** 2026-11-26 — 17:04 (hora local)
 - **URL testeada:** https://keviineze.github.io/proyecto-web-peliculas/
-- **Rama:** `release/cuarta-entrega` — contexto histórico de la auditoría baseline publicada el 2026-11-26. Actualmente Pages se construye desde `release/segundo-parcial` y el retest vigente es RC24.
+- **Rama:** `release/cuarta-entrega` — contexto histórico de la auditoría baseline publicada el 2026-11-26. Actualmente Pages se construye desde `release/segundo-parcial` y el retest vigente es RC37 ([Test Case 16](./test-case-16-rc37-carousel-controls.md)); RC24 se conserva como antecedente.
 - **Navegador:** Chrome 158.0.8127.88
 - **Dispositivo de auditoría:** Mobile (predeterminado de Lighthouse)
 - **Ejecución:** Chrome DevTools → pestaña Lighthouse → categorías Performance, Accessibility, Best Practices y SEO

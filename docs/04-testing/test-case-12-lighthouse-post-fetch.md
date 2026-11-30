@@ -13,7 +13,7 @@
   - Estados de carga y error accesibles (`showLoading`, `hideLoading`, `showError` con botón "Reintentar")
   - Procesamiento de datos con `map`, `filter` y `reduce` (`processCollection`, `filterByCategory`, `calculateStats`)
 
-> Nota histórica: en esta ejecución original, el TC12 se corrió en localhost el 2026-11-27 y el baseline se sirvió desde el despliegue de entonces. Esta condición ya no describe GitHub Pages actual: Pages se construye desde `release/segundo-parcial` y el retest público vigente RC24 se ejecutó sobre `https://keviineze.github.io/proyecto-web-peliculas/`. Los valores locales se conservan únicamente como antecedente histórico.
+> Nota histórica: en esta ejecución original, el TC12 se corrió en localhost el 2026-11-27 y el baseline se sirvió desde el despliegue de entonces. Esta condición ya no describe GitHub Pages actual: Pages se construye desde `release/segundo-parcial` y los retest públicos RC24 (antecedente) y RC37 (vigente) se ejecutaron sobre `https://keviineze.github.io/proyecto-web-peliculas/`. Los valores locales se conservan únicamente como antecedente histórico.
 
 ## Umbrales Mínimos Definidos
 
@@ -145,4 +145,4 @@ Metodología unificada para las tres corridas del parcial:
 
 La medición post-fetch original mantuvo **96 en Accessibility, 100 en Best Practices, 100 en SEO y 72 en Performance**, por lo que se conserva como antecedente histórico de la integración de `fetch()`.
 
-El retest público RC24 reemplaza ese estado: GitHub Pages registra **95/100/100/100** en desktop y **95/100/100/100** en mobile, cumpliendo los umbrales vigentes. Los diagnósticos locales anteriores no deben interpretarse como estado final del despliegue.
+El retest público RC24 reemplazó ese estado con **95/100/100/100** en desktop y mobile; el retest público vigente RC37 ([Test Case 16](./test-case-16-rc37-carousel-controls.md)) registra **100/100/100/100** en desktop y mobile, cumpliendo los umbrales vigentes. Los diagnósticos locales anteriores no deben interpretarse como estado final del despliegue.

@@ -6,7 +6,7 @@ Verificar que los controles `Prev`/`Next` del carrusel de destacadas vuelven a d
 
 - **Fecha:** 2026-11-30
 - **Observación:** [RC37 — PR #129](https://github.com/keviineze/proyecto-web-peliculas/pull/129#discussion_r4741054030)
-- **Ramas:** `fix/rc36-37` ([PR #148](https://github.com/keviineze/proyecto-web-peliculas/pull/148)) y `fix/rc37-38` (retest público y corrección de CLS)
+- **Ramas:** `fix/rc36-37` ([PR #148](https://github.com/keviineze/proyecto-web-peliculas/pull/148)), `fix/rc37-38` ([PR #150](https://github.com/keviineze/proyecto-web-peliculas/pull/150), retest público y corrección de CLS) y `fix/rc37-retest-final` (retest público final)
 - **Herramientas:** Jasmine 5.10.0, Puppeteer (Chrome headless), Lighthouse 12.8.2
 - **Estado:** PASS
 
@@ -41,7 +41,7 @@ Evidencias:
 - [Menú móvil](./capturas/tc-rc37/rc37-navbar-mobile.png)
 - [Runner Jasmine 111 specs](../../js/test/capturas/captura-runner-111-specs.png)
 
-## Retest público (GitHub Pages) posterior al merge de la PR #148
+## Retest público (GitHub Pages) posterior al merge de la PR #148 — antecedente
 
 - **URL:** https://keviineze.github.io/proyecto-web-peliculas/
 - **Deploy auditado:** commit `61fd2bd` (merge de la [PR #148](https://github.com/keviineze/proyecto-web-peliculas/pull/148) en `release/segundo-parcial`); el CSS publicado es idéntico al de la corrección RC37.
@@ -68,6 +68,30 @@ Corrección en `css/bootstrap-overrides.css`: `min-height: max(380px, calc(clamp
 | Alto del carrusel con slides          | 426.8 px | 430 px |
 | CLS                                   | 0.141   | 0.004   |
 
+## Retest público final posterior al merge de la PR #150
+
+- **Deploy auditado:** commit `d1e457f` (merge de la [PR #150](https://github.com/keviineze/proyecto-web-peliculas/pull/150) en `release/segundo-parcial`). `index.html`, `js/script.js`, `css/bootstrap-compatible.css` y `css/bootstrap-overrides.css` publicados son idénticos a los del repositorio.
+- **Fecha:** 2026-11-30, Lighthouse 12.8.2, Chrome headless. Tres ejecuciones por perfil; se versiona el informe de la mediana.
+
+| Perfil                     | Ejecución 1     | Ejecución 2     | Ejecución 3     | Mediana (Perf/Acc/BP/SEO) | CLS   |
+| -------------------------- | --------------- | --------------- | --------------- | ------------------------- | ----: |
+| Desktop (preset, 1350×940) | 100/100/100/100 | 100/100/100/100 | 100/100/100/100 | **100/100/100/100**       | 0.004 |
+| Mobile (Moto G Power)      | 99/100/100/100  | 100/100/100/100 | 100/100/100/100 | **100/100/100/100**       | 0     |
+
+Informes públicos finales (mediana): [Desktop JSON](./rc37-pages-final-desktop.report.json) · [Desktop HTML](./rc37-pages-final-desktop.report.html) · [Mobile JSON](./rc37-pages-final-mobile.report.json) · [Mobile HTML](./rc37-pages-final-mobile.report.html)
+
+### Regresión responsive (viewports de TC15)
+
+| Viewport          | Lighthouse (Perf/Acc/BP/SEO) | CLS   | Columnas del catálogo | Tarjetas | Overflow horizontal | Alto carrusel | Flechas visibles |
+| ----------------- | ---------------------------- | ----: | --------------------: | -------: | ------------------- | ------------: | ---------------- |
+| Mobile 360×800    | 100/100/100/100              | 0     |                     1 |        6 | No                  |        370 px | Sí               |
+| Tablet 768×1024   | 99/100/100/100               | 0.064 |                     2 |        6 | No                  |        380 px | Sí               |
+| Desktop 1024×768  | 100/100/100/100              | 0     |                     3 |        6 | No                  |        430 px | Sí               |
+| Desktop 1366×768  | 100/100/100/100              | 0     |                     3 |        6 | No                  |        430 px | Sí               |
+| Desktop 1920×1080 | 100/100/100/100              | 0.03  |                     — |        — | —                   |             — | —                |
+
+La corrección de CLS no altera la distribución responsive verificada en [Test Case 15](./test-case-15-responsive-post-144.md).
+
 ## Lighthouse local con la versión final de la rama
 
 Ejecutado con Lighthouse 12.8.2 sobre la versión final (íconos RC37 + corrección de CLS) servida localmente (`python3 -m http.server`). Tres ejecuciones desktop consecutivas dieron 100/100/100/100.
@@ -81,4 +105,4 @@ Informes: [Desktop JSON](./rc37-local-desktop.report.json) · [Desktop HTML](./r
 
 ## Cierre RC37
 
-Las flechas del carrusel y el ícono del menú móvil se dibujan con el verde de marca y sombra de contraste; ambos controles avanzan y retroceden (incluido el recorrido circular y el uso por teclado), la suite Jasmine queda en 111 specs sin fallos y el retest público sobre GitHub Pages registra medianas Desktop 95/100/100/100 y Mobile 100/100/100/100. La corrección de CLS eleva el desktop local a 100/100/100/100.
+Las flechas del carrusel y el ícono del menú móvil se dibujan con el verde de marca y sombra de contraste; ambos controles avanzan y retroceden (incluido el recorrido circular y el uso por teclado), la suite Jasmine queda en 111 specs sin fallos. El retest público final sobre GitHub Pages, posterior al merge de la PR #150, registra medianas **Desktop 100/100/100/100** y **Mobile 100/100/100/100**; el retest previo a la corrección de CLS (Desktop 95, Mobile 100) se conserva como antecedente.
