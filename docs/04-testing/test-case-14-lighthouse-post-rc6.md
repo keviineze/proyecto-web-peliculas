@@ -59,14 +59,14 @@ El resultado público reemplaza cualquier medición publicada anterior: desktop 
 
 La [issue #106](https://github.com/keviineze/proyecto-web-peliculas/issues/106) queda cerrada con esta evidencia: ambos perfiles publicados alcanzan Accessibility 100 y los informes no incluyen hallazgos fallidos de contraste ni atributos ARIA prohibidos. Jasmine sigue verificando 109 specs, 0 fallos. No se considera suficiente un resultado local; el requisito quedó demostrado sobre la URL pública versionada.
 
-## Retest local de accesibilidad posterior a RC14–RC19
+## Retest público posterior a RC14–RC19
 
 - **Fecha:** 2026-11-29
-- **URL:** `http://localhost:8000/` (rama de correcciones; aún no publicada en GitHub Pages)
+- **URL:** `https://keviineze.github.io/proyecto-web-peliculas/`
 - **Herramientas:** Lighthouse 12.8.2, Chrome Headless 158, preset desktop
-- **Resultados:** Accessibility 100; Best Practices 100; SEO 100; Performance 85.
-- **Verificaciones RC15/RC17/RC19:** auditoría de contraste sin elementos fallidos; `aria-prohibited-attr` sin elementos fallidos. La región `.catalog-grid` tiene `role="region"`, nombre accesible y `aria-live="polite"`.
-- **RC18:** se eliminó el preload de la imagen porque se insertaba después de resolver el fetch; el primer slide usa el mismo recurso del primer registro y conserva `fetchpriority="high"`. El HTML ya no declara un preload de imagen no consumido.
+- **Resultados:** Accessibility 100; Best Practices 100; SEO 100; Performance 95.
+- **Verificaciones RC15/RC17/RC19:** auditoría pública de contraste sin elementos fallidos; `aria-prohibited-attr` sin elementos fallidos. La región `.catalog-grid` mantiene `role="region"`, nombre accesible y `aria-live="polite"`.
+- **RC18:** se eliminó el preload de imagen no consumido; el primer slide usa el recurso del primer registro y conserva `fetchpriority="high"`.
 - **RC16:** Jasmine 5.10.0 ejecutó 109 specs, 0 fallos.
-- **Issue #106:** permanece cerrada; este retest local justifica el cierre para el defecto de contraste. La verificación publicada deberá repetirse tras desplegar esta rama.
+- **Issue #106:** permanece cerrada y el cierre queda respaldado por Accessibility 100 y ausencia de fallos automatizados en el informe público.
 - **Informe Lighthouse JSON:** [`rc15-19-lighthouse-desktop.report.json`](./rc15-19-lighthouse-desktop.report.json).

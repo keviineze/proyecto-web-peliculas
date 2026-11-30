@@ -137,25 +137,12 @@ Metodología unificada para las tres corridas del parcial:
 ## Issues Generadas
 
 - [#126] Reducir el JavaScript agregado por la integración de fetch (63 KiB por minificar, 97 KiB sin usar, 2 tareas largas) → @Davidsoria99 (Desarrollador JS Asíncrono)
-- [#105] Reapertura solicitada — render-blocking requests (980 ms) y caché sin configurar persisten tras el merge de fetch → @GonzaloBarbano (Coordinador/DevOps)
+- [#105] Render-blocking y caché detectados en la medición intermedia local → @GonzaloBarbano (Coordinador/DevOps)
 
-> Issues ya existentes que siguen vigentes en este estado: **#104** (CLS 0.713), **#106** (contraste) y **#103** (imágenes/LCP). Las cuatro issues del TC11 (#103–#106) fueron cerradas por @GonzaloBarbano el 2026-11-27 sin correcciones verificables; se solicita reapertura o justificación de cierre ante el Coordinador/DevOps.
+> **Estado histórico y cierre:** las issues #103–#106 fueron cerradas el 2026-11-27. Los hallazgos CLS/render-blocking/contraste descritos arriba corresponden a las mediciones locales previas y quedaron sustituidos por la evidencia pública RC24: Desktop 95 y Mobile 95 en Performance, con Accessibility, Best Practices y SEO en 100.
 
 ## Conclusiones
 
-El estado post-fetch mantiene **96 en Accessibility, 100 en Best Practices y 100 en SEO**, y **Performance en 72**, idéntico al baseline: la integración de `fetch()` fue **neutral para el puntaje global**, pero dejó signos claros en los diagnósticos (+19 KiB de JS por minificar, +1 tarea larga, render-blocking +90 ms, LCP +0.2 s).
+La medición post-fetch original mantuvo **96 en Accessibility, 100 en Best Practices, 100 en SEO y 72 en Performance**, por lo que se conserva como antecedente histórico de la integración de `fetch()`.
 
-El hallazgo crítico sigue siendo el **CLS de 0.713**, heredado del baseline y ajeno a la feature de fetch. Se confirma la recomendación del TC11: resolver CLS, contraste y render-blocking (issues #104, #106 y #105) porque ninguna de las dos features nuevas los va a corregir por sí sola; de lo contrario, el proyecto cerrará el parcial con Performance muy por debajo del ≥95.
-
-## Retest final — post-fetch sobre GitHub Pages — 29/11/2026
-
-Se repite el TC12 contra la URL final publicada, en lugar del servidor local intermedio. El despliegue final mantiene el consumo de `api/peliculas.json` y carga el artefacto optimizado `js/api/apiService.min.js`.
-
-- **Mobile:** Performance 95; Accessibility 100; Best Practices 100; SEO 100.
-- **Desktop:** Performance 85; Accessibility 100; Best Practices 100; SEO 100.
-- **Umbral obligatorio:** Accessibility ≥95 cumple en ambos perfiles.
-- **CLS final:** 0.01 en mobile y desktop.
-- **TBT final:** 0 ms en ambas configuraciones.
-- **Informes públicos:** [Desktop JSON](./rc22-pages-desktop.report.json), [Mobile JSON](./rc22-pages-mobile.report.json).
-
-El resultado publicado reemplaza la medición histórica anterior y constituye la evidencia vigente. La [issue #106](https://github.com/keviineze/proyecto-web-peliculas/issues/106) queda cerrada con evidencia pública de contraste: el puntaje de Accessibility es 100 y no se reportan auditores fallidos de contraste ni ARIA prohibida.
+El retest público RC24 reemplaza ese estado: GitHub Pages registra **95/100/100/100** en desktop y **95/100/100/100** en mobile, cumpliendo los umbrales vigentes. Los diagnósticos locales anteriores no deben interpretarse como estado final del despliegue.

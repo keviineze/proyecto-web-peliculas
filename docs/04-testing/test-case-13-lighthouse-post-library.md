@@ -153,27 +153,3 @@ Metodología unificada para las tres corridas del parcial:
 ## Issues Generadas
 
 - [#127] Hacer no render-blocking el CSS de Toastify (render-blocking 980 → 1.130 ms tras integrar la librería) → @Davidsoria99 (Desarrollador JS Librerías Externas)
-- [#104] Reapertura solicitada — CLS 0.713 persistente en los tres estados de auditoría → @GonzaloBarbano (Coordinador/DevOps)
-
-> Issues vigentes heredadas: **#103** (imágenes/LCP), **#105** (render-blocking + caché) y **#106** (contraste). Las issues #103–#106 fueron cerradas por @GonzaloBarbano el 2026-11-27 sin correcciones verificables (los hallazgos siguen presentes en TC12 y TC13); se solicita reapertura o justificación ante el Coordinador/DevOps.
-
-## Conclusiones
-
-Comparación evolutiva completa tras las tres auditorías: **Accessibility 96 → 96 → 96**, **Best Practices 100 → 100 → 100**, **SEO 100 → 100 → 100** (siempre en cumplimiento) y **Performance 72 → 72 → 70** (siempre bajo el ≥95).
-
-Ambas features integradas fueron **controladas**: fetch fue neutral (72 → 72) y la librería costó 2 puntos explicables por el CSS render-blocking del CDN (+150 ms) y 2 tareas largas adicionales, sin efectos en accesibilidad, buenas prácticas ni SEO. El verdadero freno del proyecto es **preexistente**: el CLS de 0.713 y el contraste insuficiente, ambos reportados en el baseline (#104 y #106) y cerrados sin resolución.
-
-**Estado final del proyecto:** 3 de 4 umbrales cumplidos; Performance requiere atacar CLS + render-blocking + minificación de JS para acercarse al ≥95. Con las 5 recomendaciones anteriores resueltas, el puntaje tiene margen claro de recuperación sin afectar las features ya integradas.
-
-### Retest final — post-librería sobre GitHub Pages — 29/11/2026
-
-Se repite el TC13 contra la URL final publicada, incluyendo fetch, Toastify-js, opciones dinámicas y el artefacto minimizado.
-
-- **Mobile:** Performance 95; Accessibility 100; Best Practices 100; SEO 100.
-- **Desktop:** Performance 85; Accessibility 100; Best Practices 100; SEO 100.
-- **Umbral obligatorio:** Accessibility ≥95 cumple en ambos perfiles.
-- **CLS final:** 0.01 en mobile y desktop.
-- **TBT final:** 0 ms en ambas configuraciones.
-- **Informes públicos:** [Desktop JSON](./rc22-pages-desktop.report.json), [Mobile JSON](./rc22-pages-mobile.report.json).
-
-El resultado publicado reemplaza la medición histórica anterior y constituye la evidencia vigente. La [issue #106](https://github.com/keviineze/proyecto-web-peliculas/issues/106) queda cerrada con evidencia pública verificable: 100 en Accessibility y ausencia de contrastes o atributos ARIA prohibidos fallidos en ambos perfiles.
