@@ -34,6 +34,8 @@ Este archivo se actualiza con cada Pull Request para registrar avances y correcc
 
 - [fix/rc24-a-30] **fic rc 24 a 30** | Issue [#143](https://github.com/keviineze/proyecto-web-peliculas/issues/143) | [PR #142](https://github.com/keviineze/proyecto-web-peliculas/pull/142) | @GonzaloBarbano (Coordinador / DevOps)
 
+- [fix/rc31-a-35] **Fix rc 31 a 35** | Issue [#145](https://github.com/keviineze/proyecto-web-peliculas/issues/145) | [PR #144](https://github.com/keviineze/proyecto-web-peliculas/pull/144) | @GonzaloBarbano (Coordinador / DevOps)
+
 ## [Release Cuarta Entrega] - 2026-11-22
 
 ### Added
