@@ -34,6 +34,8 @@ Este archivo se actualiza con cada Pull Request para registrar avances y correcc
 
 - [fix/rc24-a-30] **Correcciones RC24-RC30: retest público Lighthouse, sincronización documental y trazabilidad QA** | Rama real `fix/rc24-a-30` contra `release/segundo-parcial`, destinada a integrarse en la [PR #129](https://github.com/keviineze/proyecto-web-peliculas/pull/129) abierta | Evidencia pública: Desktop 95/100/100/100 y Mobile 95/100/100/100 | @GonzaloBarbano (Coordinador / DevOps)
 
+- [fix/rc24-a-30] **fic rc 24 a 30** | Issue [#143](https://github.com/keviineze/proyecto-web-peliculas/issues/143) | [PR #142](https://github.com/keviineze/proyecto-web-peliculas/pull/142) | @GonzaloBarbano (Coordinador / DevOps)
+
 ## [Release Cuarta Entrega] - 2026-11-22
 
 ### Added
