@@ -14,7 +14,7 @@
     2. `js/utils/notifications.js`: wrapper `showToast()` usado por `js/script.js` en 4 acciones (agregar/quitar de Mi Lista, estado de visualización, calificación y compartir Mi Lista)
   - Degradación controlada: si el CDN no responde, la app conserva el feedback inline accesible (cubierto por `library.spec.js`)
 
-> Nota de trazabilidad: misma condición de auditoría que el TC12 (servidor local, mismas máquinas/navegador/preset/red), ya que GitHub Pages sigue publicando `release/cuarta-entrega`. El baseline del TC11 corrió contra Pages.
+> Nota histórica: esta auditoría local del 2026-11-27 sirvió la integración de Toastify en localhost. La afirmación histórica de que Pages seguía publicando `release/cuarta-entrega` ya no es vigente. Actualmente Pages se construye desde `release/segundo-parcial` y el retest público RC24 reemplaza este resultado local como evidencia final.
 
 ## Umbrales Mínimos Definidos
 

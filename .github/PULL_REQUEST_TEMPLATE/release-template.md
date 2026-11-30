@@ -82,13 +82,13 @@ Las evidencias, capturas y observaciones fueron registradas en `docs/04-testing/
 - [x] Se revisaron los comentarios de revisión en cada PR individual.
 - [x] Las funcionalidades del Segundo Parcial fueron integradas y probadas.
 - [ ] Esta Pull Request se realiza desde `release/segundo-parcial` hacia `master`.
-- [ ] Se publicó la notificación en el canal de comunicación del curso con el enlace efectivo de esta PR.
+- [x] Se publicó la notificación en el canal de comunicación del curso con el enlace efectivo de esta PR.
 
 ---
 
 ## 📣 Comunicación en Slack / Canal del curso
 
-Publicar en el canal de Slack/Campus la siguiente notificación, reemplazando el enlace por la URL efectiva de la PR antes de enviarla:
+La notificación ya fue entregada en el canal de Slack/Campus con el enlace efectivo de esta PR:
 
 ```text
 [Segundo Parcial][GRUPO 1](https://github.com/keviineze/proyecto-web-peliculas/pull/129)
