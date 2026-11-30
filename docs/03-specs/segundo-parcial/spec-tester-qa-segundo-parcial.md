@@ -151,7 +151,7 @@ completos, listos para pegar.
 - **Lighthouse histórico RC11:** TC11–TC13 comenzaron con Performance 72/72/70 y Accessibility 96. Estas mediciones se mantienen como evidencia histórica, no como estado final publicado.
 - **Lighthouse histórico RC22:** Mobile 95/100/100/100 y Desktop 85/100/100/100. Esta medición pública previa quedó registrada como histórico; fue reemplazada por el retest público RC24.
 - **Lighthouse público RC24:** retest sobre GitHub Pages con mediana desktop 95/100/100/100 y móvil 95/100/100/100, conservado como antecedente.
-- **Lighthouse público RC37 (vigente):** retest final sobre GitHub Pages posterior a la PR #150, con mediana desktop 100/100/100/100 y móvil 100/100/100/100 ([Test Case 16](../../04-testing/test-case-16-rc37-carousel-controls.md)).
+- **Lighthouse público RC37 (vigente):** retest final sobre GitHub Pages con el código de la PR #150, integrado mediante la PR #153, con mediana desktop 100/100/100/100 y móvil 100/100/100/100 ([Test Case 16](../../04-testing/test-case-16-rc37-carousel-controls.md)).
 - **Estado de cierre:** las cuatro categorías cumplen ≥95 en la medición pública vigente. No queda pendiente el requisito público de rendimiento.
 
 ### 3. Issues reportadas
