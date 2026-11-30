@@ -181,7 +181,8 @@ El Segundo Parcial está integrado en la rama `release/segundo-parcial`. La apli
 
 ### Validación del Segundo Parcial
 
-- Jasmine: 109 specs PASS / 0 FAIL (ejecución local 2026-11-29).
+- Jasmine: 111 specs PASS / 0 FAIL (ejecución local 2026-11-30, incluye las regresiones RC37 del carrusel).
+- RC37: flechas del carrusel e ícono del menú móvil restaurados y verificados en [Test Case 16](docs/04-testing/test-case-16-rc37-carousel-controls.md).
 - Lighthouse final móvil sobre GitHub Pages: 95 o más Performance, 100 Accessibility, 100 Best Practices y 100 SEO. El retest vigente a 390 px registró 100/100/100/100. [Informe JSON RC35](docs/04-testing/rc35-post-144-mobile-390.report.json) · [Informe HTML RC35](docs/04-testing/rc35-post-144-mobile-390.report.html).
 - Lighthouse final desktop sobre GitHub Pages: 95 o más Performance, 100 Accessibility, 100 Best Practices y 100 SEO. El retest vigente a 1366 px registró 100/100/100/100. [Informe JSON RC35](docs/04-testing/rc35-post-144-desktop-1366.report.json) · [Informe HTML RC35](docs/04-testing/rc35-post-144-desktop-1366.report.html).
 - El retest público vigente fue publicado el 2026-11-30 sobre `https://keviineze.github.io/proyecto-web-peliculas/` y quedó registrado en TC11–TC15. La medición desktop histórica RC22 de 85 Performance se conserva únicamente como antecedente en [test-case-14](docs/04-testing/test-case-14-lighthouse-post-rc6.md).

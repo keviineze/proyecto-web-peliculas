@@ -114,6 +114,105 @@ describe("Interfaz de catálogo y biblioteca", function () {
     expect(catalogImages[0].height).toBe(400);
   });
 
+  it("RC37: los controles Prev/Next del carrusel avanzan y retroceden de forma circular", function () {
+    const items = [
+      ...document.querySelectorAll("#featured-carousel .carousel-item"),
+    ];
+    const prev = document.querySelector(
+      '#featured-carousel [data-bs-slide="prev"]',
+    );
+    const next = document.querySelector(
+      '#featured-carousel [data-bs-slide="next"]',
+    );
+    const activeIndex = () =>
+      items.findIndex((item) => item.classList.contains("active"));
+
+    expect(items.length).toBe(3);
+    expect(activeIndex()).toBe(0);
+
+    next.click();
+    expect(activeIndex()).toBe(1);
+    next.click();
+    expect(activeIndex()).toBe(2);
+    next.click();
+    expect(activeIndex()).toBe(0);
+
+    prev.click();
+    expect(activeIndex()).toBe(2);
+    prev.click();
+    expect(activeIndex()).toBe(1);
+    prev.click();
+    expect(activeIndex()).toBe(0);
+
+    expect(
+      document.querySelectorAll("#featured-carousel .carousel-item.active")
+        .length,
+    ).toBe(1);
+  });
+
+  it("RC37: los íconos Prev/Next del carrusel y del menú móvil dibujan un SVG visible", async function () {
+    const cssFiles = [
+      "css/bootstrap-overrides.css",
+      "css/bootstrap-compatible.css",
+    ];
+    const sheets = await Promise.all(
+      cssFiles.map(async (file) => {
+        const response = await fetch(file);
+        expect(response.ok).withContext(file).toBeTrue();
+        const sheet = new CSSStyleSheet();
+        sheet.replaceSync(await response.text());
+        return sheet;
+      }),
+    );
+
+    const host = document.createElement("div");
+    host.style.cssText = "position:absolute;left:-9999px;top:0;";
+    document.body.append(host);
+    const root = host.attachShadow({ mode: "open" });
+    root.adoptedStyleSheets = sheets;
+    root.innerHTML = `
+      <div class="carousel featured-carousel">
+        <button class="carousel-control-prev" type="button">
+          <span class="carousel-control-prev-icon"></span>
+        </button>
+        <button class="carousel-control-next" type="button">
+          <span class="carousel-control-next-icon"></span>
+        </button>
+      </div>
+      <nav id="main-navbar">
+        <button class="navbar-toggler" type="button">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+      </nav>`;
+
+    try {
+      ["prev", "next"].forEach((direction) => {
+        const icon = root.querySelector(`.carousel-control-${direction}-icon`);
+        const style = getComputedStyle(icon);
+
+        expect(style.backgroundImage)
+          .withContext(direction)
+          .toContain("data:image/svg+xml");
+        expect(style.backgroundRepeat).withContext(direction).toBe("no-repeat");
+        expect(style.width).withContext(direction).toBe("32px");
+        expect(style.height).withContext(direction).toBe("32px");
+        expect(style.filter).withContext(direction).toContain("drop-shadow");
+        expect(
+          getComputedStyle(icon.parentElement).opacity,
+        ).withContext(direction).toBe("1");
+      });
+
+      const togglerIcon = getComputedStyle(
+        root.querySelector(".navbar-toggler-icon"),
+      );
+      expect(togglerIcon.backgroundImage).toContain("data:image/svg+xml");
+      expect(togglerIcon.backgroundRepeat).toBe("no-repeat");
+      expect(togglerIcon.filter).toContain("invert");
+    } finally {
+      host.remove();
+    }
+  });
+
   it("genera las opciones únicas de tipo y género ordenadas desde el catálogo", function () {
     const options = [...document.getElementById("search-filter").options];
 

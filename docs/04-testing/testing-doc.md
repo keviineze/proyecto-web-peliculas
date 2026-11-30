@@ -29,6 +29,7 @@
 8. [Test Case 13 — Auditoría Lighthouse: post-integración de librería externa](./test-case-13-lighthouse-post-library.md)
 9. [Test Case 14 — Lighthouse posterior a RC6](./test-case-14-lighthouse-post-rc6.md)
 10. [Test Case 15 — Retest responsive posterior a PR #144](./test-case-15-responsive-post-144.md)
+11. [Test Case 16 — Controles del carrusel e ícono del menú móvil (RC37)](./test-case-16-rc37-carousel-controls.md)
 
 ---
 

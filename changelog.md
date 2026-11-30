@@ -38,6 +38,8 @@ Este archivo se actualiza con cada Pull Request para registrar avances y correcc
 
 - [fix/rc35-36] **fix rc 35 y 36** | Issue [#147](https://github.com/keviineze/proyecto-web-peliculas/issues/147) | [PR #146](https://github.com/keviineze/proyecto-web-peliculas/pull/146) | @GonzaloBarbano (Coordinador / DevOps)
 
+- [fix/rc36-37] **fix rc 36 y 37: íconos del carrusel y del menú móvil, descripción RC11 de la PR #129** | Issue [#149](https://github.com/keviineze/proyecto-web-peliculas/issues/149) | [PR #148](https://github.com/keviineze/proyecto-web-peliculas/pull/148) | @GonzaloBarbano (Coordinador / DevOps)
+
 ## [Release Cuarta Entrega] - 2026-11-22
 
 ### Added

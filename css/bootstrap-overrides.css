@@ -236,8 +236,10 @@ main > div.row {
 
 .featured-carousel .carousel-control-prev-icon,
 .featured-carousel .carousel-control-next-icon {
+  /* RC37: el SVG blanco de bootstrap-compatible.css se tiñe del verde de marca
+     y el drop-shadow oscuro mantiene contraste sobre cualquier póster. */
   filter: invert(72%) sepia(87%) saturate(529%) hue-rotate(77deg)
-    brightness(100%) contrast(104%);
+    brightness(100%) contrast(104%) drop-shadow(0 0 2px rgba(0, 0, 0, 0.9));
 }
 
 @media (min-width: 992px) {
