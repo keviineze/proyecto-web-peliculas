@@ -6,7 +6,7 @@ Verificar que los controles `Prev`/`Next` del carrusel de destacadas vuelven a d
 
 - **Fecha:** 2026-11-30
 - **Observación:** [RC37 — PR #129](https://github.com/keviineze/proyecto-web-peliculas/pull/129#discussion_r4741054030)
-- **Rama:** `fix/rc36-37`
+- **Ramas:** `fix/rc36-37` ([PR #148](https://github.com/keviineze/proyecto-web-peliculas/pull/148)) y `fix/rc37-38` (retest público y corrección de CLS)
 - **Herramientas:** Jasmine 5.10.0, Puppeteer (Chrome headless), Lighthouse 12.8.2
 - **Estado:** PASS
 
@@ -41,30 +41,44 @@ Evidencias:
 - [Menú móvil](./capturas/tc-rc37/rc37-navbar-mobile.png)
 - [Runner Jasmine 111 specs](../../js/test/capturas/captura-runner-111-specs.png)
 
-## Lighthouse local (pre-merge)
+## Retest público (GitHub Pages) posterior al merge de la PR #148
 
-Ejecutado con Lighthouse 12.8.2 sobre la rama `fix/rc36-37` servida localmente (`python3 -m http.server`).
+- **URL:** https://keviineze.github.io/proyecto-web-peliculas/
+- **Deploy auditado:** commit `61fd2bd` (merge de la [PR #148](https://github.com/keviineze/proyecto-web-peliculas/pull/148) en `release/segundo-parcial`); el CSS publicado es idéntico al de la corrección RC37.
+- **Fecha:** 2026-11-30, Lighthouse 12.8.2, Chrome headless. Tres ejecuciones por perfil; se versiona el informe de la mediana.
 
-| Perfil  | Performance | Accessibility | Best Practices | SEO |
-| ------- | ----------: | ------------: | -------------: | --: |
-| Desktop |          95 |           100 |            100 | 100 |
-| Mobile  |          98 |           100 |            100 | 100 |
+| Perfil                     | Ejecución 1     | Ejecución 2     | Ejecución 3     | Mediana (Perf/Acc/BP/SEO) |
+| -------------------------- | --------------- | --------------- | --------------- | ------------------------- |
+| Desktop (preset, 1350×940) | 94/100/100/100  | 95/100/100/100  | 95/100/100/100  | **95/100/100/100**        |
+| Mobile (Moto G Power)      | 99/100/100/100  | 100/100/100/100 | 100/100/100/100 | **100/100/100/100**       |
+
+Informes públicos versionados (mediana): [Desktop JSON](./rc37-pages-desktop.report.json) · [Desktop HTML](./rc37-pages-desktop.report.html) · [Mobile JSON](./rc37-pages-mobile.report.json) · [Mobile HTML](./rc37-pages-mobile.report.html)
+
+Los cuatro puntajes quedan en `≥95` en ambos perfiles. Los íconos son data URIs, por lo que no agregan peticiones ni afectan LCP.
+
+## Corrección adicional de CLS desktop
+
+El retest público mostró que el margen desktop era mínimo (una ejecución en 94) por un CLS preexistente de **0.141**, ajeno a los íconos: `.featured-carousel .carousel-inner` reservaba `min-height: 380px`, pero desde ~860 px de ancho el slide real mide `clamp(200px, 32vw, 320px)` de imagen más ~105 px de caption (426.8 px a 1350 px). Al renderizarse el carrusel tras el `fetch`, `main > div.row` bajaba 46.8 px dentro del viewport. El retest RC35 a 1366×768 no lo detectaba porque el desplazamiento quedaba bajo el pliegue.
+
+Corrección en `css/bootstrap-overrides.css`: `min-height: max(380px, calc(clamp(200px, 32vw, 320px) + 110px))`. Mantiene 380 px donde ese valor ya era suficiente (sin cambio visual en mobile/tablet; el breakpoint móvil conserva 370 px) y reserva el alto real en desktop.
+
+| Medición desktop 1350×940             | Antes   | Después |
+| ------------------------------------- | ------- | ------- |
+| Alto del carrusel antes del fetch     | 380 px  | 430 px  |
+| Alto del carrusel con slides          | 426.8 px | 430 px |
+| CLS                                   | 0.141   | 0.004   |
+
+## Lighthouse local con la versión final de la rama
+
+Ejecutado con Lighthouse 12.8.2 sobre la versión final (íconos RC37 + corrección de CLS) servida localmente (`python3 -m http.server`). Tres ejecuciones desktop consecutivas dieron 100/100/100/100.
+
+| Perfil  | Performance | Accessibility | Best Practices | SEO | CLS   |
+| ------- | ----------: | ------------: | -------------: | --: | ----: |
+| Desktop |         100 |           100 |            100 | 100 | 0.004 |
+| Mobile  |          99 |           100 |            100 | 100 | 0     |
 
 Informes: [Desktop JSON](./rc37-local-desktop.report.json) · [Desktop HTML](./rc37-local-desktop.report.html) · [Mobile JSON](./rc37-local-mobile.report.json) · [Mobile HTML](./rc37-local-mobile.report.html)
 
-El Performance desktop local (95) coincide con el de la misma rama sin la corrección: la diferencia frente a GitHub Pages proviene del servidor local sin compresión ni caché (CLS 0.141 local frente a 0.005 en el [retest público RC35](./rc35-post-144-desktop-1366.report.json)). Los íconos son data URIs, por lo que no agregan peticiones ni afectan LCP.
-
-## Retest público (GitHub Pages)
-
-GitHub Pages publica desde `release/segundo-parcial`. El retest público desktop/mobile se ejecuta luego de mergear `fix/rc36-37` y de que finalice el deploy de Pages:
-
-```bash
-npx lighthouse@12.8.2 https://keviineze.github.io/proyecto-web-peliculas/ --preset=desktop \
-  --output=json --output=html --output-path=docs/04-testing/rc37-pages-desktop
-npx lighthouse@12.8.2 https://keviineze.github.io/proyecto-web-peliculas/ \
-  --output=json --output=html --output-path=docs/04-testing/rc37-pages-mobile
-```
-
 ## Cierre RC37
 
-Las flechas del carrusel y el ícono del menú móvil se dibujan con el verde de marca y sombra de contraste; ambos controles avanzan y retroceden (incluido el recorrido circular y el uso por teclado), y la suite Jasmine queda en 111 specs sin fallos.
+Las flechas del carrusel y el ícono del menú móvil se dibujan con el verde de marca y sombra de contraste; ambos controles avanzan y retroceden (incluido el recorrido circular y el uso por teclado), la suite Jasmine queda en 111 specs sin fallos y el retest público sobre GitHub Pages registra medianas Desktop 95/100/100/100 y Mobile 100/100/100/100. La corrección de CLS eleva el desktop local a 100/100/100/100.
