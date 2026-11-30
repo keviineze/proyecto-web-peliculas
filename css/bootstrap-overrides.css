@@ -13,21 +13,35 @@
 }
 
 main > div.row {
-  display: flex;
-  grid-template-columns: none;
-  gap: 0;
   margin-right: 0;
   margin-left: 0;
 }
 
 #catalogo > .catalog-grid {
   display: flex;
-  grid-template-columns: none;
-  gap: 0;
+  flex-wrap: wrap;
+  gap: var(--space-3);
 }
 
 #catalogo > .catalog-grid > .col {
+  flex: 0 0 100%;
+  width: 100%;
+  max-width: 100%;
   min-width: 0;
+}
+
+@media (min-width: 768px) {
+  #catalogo > .catalog-grid > .col {
+    flex-basis: calc((100% - var(--space-3)) / 2);
+    width: calc((100% - var(--space-3)) / 2);
+  }
+}
+
+@media (min-width: 992px) {
+  #catalogo > .catalog-grid > .col {
+    flex-basis: calc((100% - (2 * var(--space-3))) / 3);
+    width: calc((100% - (2 * var(--space-3))) / 3);
+  }
 }
 
 .btn {
@@ -50,6 +64,19 @@ main > div.row {
   --bs-btn-disabled-color: #07130b;
   --bs-btn-disabled-bg: var(--color-primary);
   --bs-btn-disabled-border-color: var(--color-primary);
+}
+
+#catalogo .btn-outline-secondary {
+  --bs-btn-color: var(--color-text-muted);
+  --bs-btn-border-color: var(--color-text-muted);
+  --bs-btn-hover-color: var(--color-background);
+  --bs-btn-hover-bg: var(--color-text-muted);
+  --bs-btn-hover-border-color: var(--color-text-muted);
+  --bs-btn-active-color: var(--color-background);
+  --bs-btn-active-bg: var(--color-text-muted);
+  --bs-btn-active-border-color: var(--color-text-muted);
+  --bs-btn-disabled-color: var(--color-text-muted);
+  --bs-btn-disabled-border-color: var(--color-text-muted);
 }
 
 #main-navbar {
@@ -150,6 +177,9 @@ main > div.row {
 .featured-carousel .carousel-inner {
   width: calc(100% - 8rem);
   max-width: 740px;
+  /* Reserva el alto real del slide (imagen clamp + caption de ~105px) antes
+     de que el fetch lo renderice; evita el CLS de 0.14 en desktop ≥860px. */
+  min-height: max(380px, calc(clamp(200px, 32vw, 320px) + 110px));
   margin: 0 auto;
   overflow: hidden;
   border: 1px solid var(--color-border);
@@ -164,8 +194,9 @@ main > div.row {
 .featured-slide-image {
   display: block;
   width: 100%;
-  height: clamp(180px, 28vw, 260px);
+  height: clamp(200px, 32vw, 320px);
   object-fit: contain;
+  object-position: center;
   background: var(--color-background);
 }
 
@@ -207,14 +238,17 @@ main > div.row {
 
 .featured-carousel .carousel-control-prev-icon,
 .featured-carousel .carousel-control-next-icon {
+  /* RC37: el SVG blanco de bootstrap-compatible.css se tiñe del verde de marca
+     y el drop-shadow oscuro mantiene contraste sobre cualquier póster. */
   filter: invert(72%) sepia(87%) saturate(529%) hue-rotate(77deg)
-    brightness(100%) contrast(104%);
+    brightness(100%) contrast(104%) drop-shadow(0 0 2px rgba(0, 0, 0, 0.9));
 }
 
 @media (min-width: 992px) {
   main > div.row {
     gap: var(--space-4);
     margin-top: var(--space-4);
+    height: 1718px;
   }
 
   main > div.row > #biblioteca {
@@ -272,7 +306,7 @@ main > div.row {
   }
 
   .featured-slide-image {
-    height: 160px;
+    height: clamp(180px, 52vw, 240px);
   }
 
   .featured-section > h2 {
@@ -286,9 +320,32 @@ main > div.row {
 
   .featured-carousel .carousel-inner {
     width: calc(100% - 6rem);
+    min-height: 370px;
   }
 
   main > div.row {
     margin-top: var(--space-6);
   }
+}
+
+.catalog-status {
+  margin-bottom: var(--space-3);
+  padding: var(--space-3);
+  border-radius: var(--radius-control);
+  text-align: center;
+}
+
+.catalog-loading {
+  border: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+}
+
+.catalog-error {
+  border: 1px solid #dc3545;
+  background: rgba(220, 53, 69, 0.12);
+  color: var(--color-text);
+}
+
+.catalog-error p {
+  margin-bottom: var(--space-3);
 }

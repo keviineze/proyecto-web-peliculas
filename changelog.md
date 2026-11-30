@@ -6,6 +6,46 @@ Este archivo se actualiza con cada Pull Request para registrar avances y correcc
 
 ## [Unreleased]
 
+## [Release Segundo Parcial] - 2026-11-27
+
+### Added
+
+- [feature/coord-devops-segundo-parcial] **docs: planificar coordinacion del segundo parcial** | Issue [#123](https://github.com/keviineze/proyecto-web-peliculas/issues/123) | [PR #122](https://github.com/keviineze/proyecto-web-peliculas/pull/122) | @GonzaloBarbano (Coordinador / DevOps)
+
+- [feature/tester-qa-js-testing-suite] **[A2P] Tester QA/JS - Testing avanzado: `api.spec.js`, `library.spec.js` y auditorías Lighthouse TC11–TC13** | Issue [#102](https://github.com/keviineze/proyecto-web-peliculas/issues/102) | Issues de hallazgos [#103](https://github.com/keviineze/proyecto-web-peliculas/issues/103), [#104](https://github.com/keviineze/proyecto-web-peliculas/issues/104), [#105](https://github.com/keviineze/proyecto-web-peliculas/issues/105), [#106](https://github.com/keviineze/proyecto-web-peliculas/issues/106) + [#126](https://github.com/keviineze/proyecto-web-peliculas/issues/126) y [#127](https://github.com/keviineze/proyecto-web-peliculas/issues/127) | [PR #128](https://github.com/keviineze/proyecto-web-peliculas/pull/128) | @keviineze (Tester QA/JS)
+
+- [feature/dev-libreria-externa-toastify] **[A2P] Desarrollador JS Librerías Externas: integración de Toastify-js y documentación** | Issue [#109](https://github.com/keviineze/proyecto-web-peliculas/issues/109) | [PR #125](https://github.com/keviineze/proyecto-web-peliculas/pull/125) | @Davidsoria99 (Desarrollador JS Librerías Externas)
+
+- [feature/dev-async-fetch-api] **[A2P] Desarrollador JS Asíncrono: ApiService, fetch y estados de carga** | Issue [#108](https://github.com/keviineze/proyecto-web-peliculas/issues/108) | [PR #124](https://github.com/keviineze/proyecto-web-peliculas/pull/124) | @Davidsoria99 (Desarrollador JS Asíncrono)
+
+### Fixed
+
+- [fix/rc1-rc5-fetch-catalogo] **fix(api): resolver RC1-RC5** | Issue [#131](https://github.com/keviineze/proyecto-web-peliculas/issues/131) | [PR #130](https://github.com/keviineze/proyecto-web-peliculas/pull/130) | @Davidsoria99 (Desarrollador JS Asíncrono)
+
+- [fix/rc7-rc8-toastify-libreria] **fix(libreria): resolver RC7 y RC8** | Issue [#127](https://github.com/keviineze/proyecto-web-peliculas/issues/127) | [PR #132](https://github.com/keviineze/proyecto-web-peliculas/pull/132) | @Davidsoria99 (Desarrollador JS Librerías Externas)
+
+- [fix/rc6-rendimiento-fetch] **fix(api): resolver RC6** | Issue [#126](https://github.com/keviineze/proyecto-web-peliculas/issues/126) | [PR #133](https://github.com/keviineze/proyecto-web-peliculas/pull/133) | @Davidsoria99 (Desarrollador JS Asíncrono)
+
+- [fix/rc5-10] **Correccion rc5-9-10** | Issue [#135](https://github.com/keviineze/proyecto-web-peliculas/issues/135) | [PR #134](https://github.com/keviineze/proyecto-web-peliculas/pull/134) | @GonzaloBarbano (Coordinador / DevOps)
+
+- [fix/rc13-a-19] **Correccion rc 13 a 19** | Issue [#137](https://github.com/keviineze/proyecto-web-peliculas/issues/137) | [PR #136](https://github.com/keviineze/proyecto-web-peliculas/pull/136) | @GonzaloBarbano (Coordinador / DevOps)
+
+- [fix/rc20-a-23] **docs: cerrar RC20 RC22 y RC23** | Issue [#139](https://github.com/keviineze/proyecto-web-peliculas/issues/139) | [PR #138](https://github.com/keviineze/proyecto-web-peliculas/pull/138) | @GonzaloBarbano (Coordinador / DevOps)
+
+- [fix/rc24-a-30] **fic rc 24 a 30** | Issue [#143](https://github.com/keviineze/proyecto-web-peliculas/issues/143) | [PR #142](https://github.com/keviineze/proyecto-web-peliculas/pull/142) | @GonzaloBarbano (Coordinador / DevOps)
+
+- [fix/rc31-a-35] **Fix rc 31 a 35** | Issue [#145](https://github.com/keviineze/proyecto-web-peliculas/issues/145) | [PR #144](https://github.com/keviineze/proyecto-web-peliculas/pull/144) | @GonzaloBarbano (Coordinador / DevOps)
+
+- [fix/rc35-36] **fix rc 35 y 36** | Issue [#147](https://github.com/keviineze/proyecto-web-peliculas/issues/147) | [PR #146](https://github.com/keviineze/proyecto-web-peliculas/pull/146) | @GonzaloBarbano (Coordinador / DevOps)
+
+- [fix/rc36-37] **fix rc 36 a 37** | Issue [#149](https://github.com/keviineze/proyecto-web-peliculas/issues/149) | [PR #148](https://github.com/keviineze/proyecto-web-peliculas/pull/148) | @GonzaloBarbano (Coordinador / DevOps)
+
+- [fix/rc37-38] **fix rc 31, 37 y 38** | Issue [#151](https://github.com/keviineze/proyecto-web-peliculas/issues/151) | [PR #150](https://github.com/keviineze/proyecto-web-peliculas/pull/150) | @GonzaloBarbano (Coordinador / DevOps)
+
+- [fix/rc37-retest-final] **fix rc 37 retest final** | Issue [#152](https://github.com/keviineze/proyecto-web-peliculas/issues/152) | Sin PR: commit directo [dba4a03](https://github.com/keviineze/proyecto-web-peliculas/commit/dba4a03d101843830dbab510bc4e3d1e8682a030) en `release/segundo-parcial` (desvío de GitFlow registrado en RC40) | @GonzaloBarbano (Coordinador / DevOps)
+
+- [fix/rc40] **fix rc 39 y 40** | Issue [#154](https://github.com/keviineze/proyecto-web-peliculas/issues/154) | [PR #153](https://github.com/keviineze/proyecto-web-peliculas/pull/153) | @GonzaloBarbano (Coordinador / DevOps)
+
 ## [Release Cuarta Entrega] - 2026-11-22
 
 ### Added
