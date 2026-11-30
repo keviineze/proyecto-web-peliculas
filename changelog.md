@@ -32,9 +32,9 @@ Este archivo se actualiza con cada Pull Request para registrar avances y correcc
 
 - [fix/rc20-a-23] **Correcciones RC20, RC22 y RC23: revisión IA, Lighthouse publicado y limpieza de changelog** | Issue [#139](https://github.com/keviineze/proyecto-web-peliculas/issues/139) | [PR #138](https://github.com/keviineze/proyecto-web-peliculas/pull/138) | @GonzaloBarbano (Coordinador / DevOps)
 
-- [fix/rc24-a-30] **Correcciones RC24-RC30: retest público Lighthouse, sincronización documental y trazabilidad QA** | Rama real `fix/rc24-a-30` contra `release/segundo-parcial`, destinada a integrarse en la [PR #129](https://github.com/keviineze/proyecto-web-peliculas/pull/129) abierta | Evidencia pública: Desktop 95/100/100/100 y Mobile 95/100/100/100 | @GonzaloBarbano (Coordinador / DevOps)
-
 - [fix/rc24-a-30] **fic rc 24 a 30** | Issue [#143](https://github.com/keviineze/proyecto-web-peliculas/issues/143) | [PR #142](https://github.com/keviineze/proyecto-web-peliculas/pull/142) | @GonzaloBarbano (Coordinador / DevOps)
+
+- [fix/rc31-a-35] **Fix rc 31 a 35** | Issue [#145](https://github.com/keviineze/proyecto-web-peliculas/issues/145) | [PR #144](https://github.com/keviineze/proyecto-web-peliculas/pull/144) | @GonzaloBarbano (Coordinador / DevOps)
 
 ## [Release Cuarta Entrega] - 2026-11-22
 
