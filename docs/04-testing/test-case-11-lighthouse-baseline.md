@@ -83,9 +83,7 @@
 - [#105] Eliminar render-blocking requests y reducir CSS/JS sin usar → @GonzaloBarbano (Coordinador/DevOps)
 - [#106] Corregir contraste insuficiente entre texto y fondo → @GonzaloBarbano (Coordinador/DevOps)
 
-> **Estado de resolución (2026-11-27):** las cuatro issues fueron cerradas por @GonzaloBarbano con motivo _"completed"_, sin comentarios ni correcciones verificables: en el TC12 y el TC13 los hallazgos siguen presentes (CLS 0.713, render-blocking 980/1.130 ms, contraste insuficiente). Se solicita reapertura o justificación de cierre ante el Coordinador/DevOps.
-
-> Todas las issues del baseline se asignan al Coordinador/DevOps porque el Segundo Parcial no contempla un rol de Frontend/CSS; queda documentada la decisión de asignación y se coordinará la priorización con el Tester QA/JS (sección de Coordinación de la consigna).
+> **Estado de resolución:** las issues #103–#106 fueron cerradas el 2026-11-27. El retest público RC24 del 2026-11-29 las deja justificadas con Desktop 95 y Mobile 95 en Performance y las categorías restantes en 100; los hallazgos históricos 72/96/100/100 y 85/100/100/100 no sustituyen esa evidencia final.
 
 ## Conclusiones
 
