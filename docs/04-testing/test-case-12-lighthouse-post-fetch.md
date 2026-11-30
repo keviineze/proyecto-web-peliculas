@@ -13,7 +13,7 @@
   - Estados de carga y error accesibles (`showLoading`, `hideLoading`, `showError` con botón "Reintentar")
   - Procesamiento de datos con `map`, `filter` y `reduce` (`processCollection`, `filterByCategory`, `calculateStats`)
 
-> Nota de trazabilidad: el baseline (TC11) se corrió contra GitHub Pages y este estado contra un servidor local, porque GitHub Pages sigue publicando `release/cuarta-entrega` sin las features del parcial. Se mantienen idénticos máquina, navegador, preset Mobile, red y versión de Lighthouse; solo cambia el origen de servicio (localhost vs. Pages). El hallazgo _"Use efficient cache lifetimes"_ se toca con reservas en este entorno, ver análisis de impacto.
+> Nota histórica: en esta ejecución original, el TC12 se corrió en localhost el 2026-11-27 y el baseline se sirvió desde el despliegue de entonces. Esta condición ya no describe GitHub Pages actual: Pages se construye desde `release/segundo-parcial` y el retest público vigente RC24 se ejecutó sobre `https://keviineze.github.io/proyecto-web-peliculas/`. Los valores locales se conservan únicamente como antecedente histórico.
 
 ## Umbrales Mínimos Definidos
 

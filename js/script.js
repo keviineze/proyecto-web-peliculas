@@ -142,7 +142,10 @@ function handleClick(event) {
     if (target) {
       event.preventDefault();
       target.classList.toggle("show");
-      navbarToggler.setAttribute("aria-expanded", String(target.classList.contains("show")));
+      navbarToggler.setAttribute(
+        "aria-expanded",
+        String(target.classList.contains("show")),
+      );
     }
     return;
   }
@@ -151,12 +154,16 @@ function handleClick(event) {
   if (carouselControl) {
     event.preventDefault();
     const carousel = document.querySelector("#featured-carousel");
-    const items = [...carousel?.querySelectorAll(".carousel-item") ?? []];
+    const items = [...(carousel?.querySelectorAll(".carousel-item") ?? [])];
     if (items.length) {
-      const activeIndex = items.findIndex((item) => item.classList.contains("active"));
+      const activeIndex = items.findIndex((item) =>
+        item.classList.contains("active"),
+      );
       const direction = carouselControl.dataset.bsSlide === "next" ? 1 : -1;
       const nextIndex = (activeIndex + direction + items.length) % items.length;
-      items.forEach((item, index) => item.classList.toggle("active", index === nextIndex));
+      items.forEach((item, index) =>
+        item.classList.toggle("active", index === nextIndex),
+      );
     }
     return;
   }

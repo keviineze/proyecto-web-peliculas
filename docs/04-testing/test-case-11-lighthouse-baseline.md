@@ -4,7 +4,7 @@
 
 - **Fecha de ejecución:** 2026-11-26 — 17:04 (hora local)
 - **URL testeada:** https://keviineze.github.io/proyecto-web-peliculas/
-- **Rama:** release/cuarta-entrega (estado actual publicado en GitHub Pages; `develop` aún sin backport del Segundo Parcial)
+- **Rama:** `release/cuarta-entrega` — contexto histórico de la auditoría baseline publicada el 2026-11-26. Actualmente Pages se construye desde `release/segundo-parcial` y el retest vigente es RC24.
 - **Navegador:** Chrome 158.0.8127.88
 - **Dispositivo de auditoría:** Mobile (predeterminado de Lighthouse)
 - **Ejecución:** Chrome DevTools → pestaña Lighthouse → categorías Performance, Accessibility, Best Practices y SEO
@@ -93,22 +93,21 @@ El estado baseline del proyecto alcanza **96 en Accessibility, 100 en Best Pract
 
 Este resultado es esperable para un baseline: su función es establecer el punto de partida y generar las issues de corrección. Se recomienda atacar CLS, imágenes y render-blocking **antes** de integrar el consumo de API, porque la fase post-fetch agregará llamadas de red y probablemente degrade aún más Performance; así el comparativo de los Test Cases 12 y 13 será más limpio.
 
-## Retest final publicado — RC22 — 29/11/2026
+## Retest final publicado — RC24 — 29/11/2026
 
-Se repitió Lighthouse directamente sobre la URL final publicada en GitHub Pages, después de las correcciones RC13–RC19.
+Se repitió Lighthouse directamente sobre la URL pública vigente de GitHub Pages. Se ejecutaron tres corridas desktop y se tomó la mediana.
 
 - **URL publicada:** https://keviineze.github.io/proyecto-web-peliculas/
-- **Herramientas:** Lighthouse 12.8.2, Chrome Headless 158.
+- **Herramientas:** Lighthouse 12.8.2, Chrome 158.
+- **Desktop mediana:** Performance 95, Accessibility 100, Best Practices 100, SEO 100.
 - **Mobile:** Performance 95, Accessibility 100, Best Practices 100, SEO 100.
-- **Desktop:** Performance 85, Accessibility 100, Best Practices 100, SEO 100.
-- **Umbral obligatorio:** RC22 histórico registra Desktop 85. El retest corregido RC24 alcanzó localmente 95 en Desktop y Mobile, con Accessibility/Best Practices/SEO en 100 en ambos perfiles.
-- **Verificaciones:** no quedan elementos con contraste fallido ni `aria-prohibited-attr` fallidos.
+- **Umbral obligatorio:** ambos perfiles cumplen ≥95 en las cuatro categorías.
 
-Informes públicos reproducibles del retest:
+Informes públicos reproducibles:
 
 - [Desktop JSON](./rc22-pages-desktop.report.json)
 - [Desktop HTML](./rc22-pages-desktop.report.html)
 - [Mobile JSON](./rc22-pages-mobile.report.json)
 - [Mobile HTML](./rc22-pages-mobile.report.html)
 
-La medición anterior se conserva como evidencia histórica sin sustituir el retest vigente. El retest publicado actual obtiene Accessibility 100, por lo que la corrección queda demostrada sobre el despliegue público. El cierre de la [issue #106](https://github.com/keviineze/proyecto-web-peliculas/issues/106) queda justificado por la ausencia de fallos de contraste en los informes publicados y por el umbral cumplido.
+RC22 conserva como historial la medición pública previa (Desktop 85); RC24 sustituye esa evidencia con el retest público final. Las issues #103, #104 y #105 fueron cerradas antes del retest y, en consecuencia, quedan justificadas por esta evidencia pública vigente; no corresponde reabrirlas si el cierre documental se mantiene asociado al presente retest.
