@@ -41,10 +41,10 @@
 
 El 29/11/2026 se repitió Lighthouse directamente sobre `https://keviineze.github.io/proyecto-web-peliculas/`:
 
-| Perfil  | Performance | Accessibility | Best Practices | SEO |  CLS |
-| ------- | ----------: | ------------: | -------------: | --: | ---: |
-| Mobile  |          95 |           100 |            100 | 100 | 0.01 |
-| Desktop |          85 |           100 |            100 | 100 | 0.01 |
+| Perfil  | Estado         | Performance | Accessibility | Best Practices | SEO |  CLS |
+| ------- | -------------- | ----------: | ------------: | -------------: | --: | ---: |
+| Mobile  | Histórico RC22 |          95 |           100 |            100 | 100 | 0.01 |
+| Desktop | Histórico RC22 |          85 |           100 |            100 | 100 | 0.01 |
 
 Informes reproducibles:
 
@@ -53,7 +53,7 @@ Informes reproducibles:
 - [Desktop HTML](./rc22-pages-desktop.report.html)
 - [Desktop JSON](./rc22-pages-desktop.report.json)
 
-El resultado público reemplaza cualquier medición publicada anterior: desktop alcanza Accessibility 100 y supera el umbral obligatorio ≥95. El retest local también alcanzó 100, pero la evidencia principal es el informe publicado sobre GitHub Pages.
+Los informes RC22 se conservan como medición histórica: el Performance desktop de 85 no debe presentarse como estado final. El retest vigente posterior registra 95/100/100/100 en desktop y los resultados posteriores a la corrección RC35 están documentados en el [Test Case 15](./test-case-15-responsive-post-144.md).
 
 ## Cierre documentado de la issue #106
 

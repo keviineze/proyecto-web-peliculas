@@ -27,6 +27,8 @@
 6. [Test Case 11 — Auditoría Lighthouse: baseline inicial](./test-case-11-lighthouse-baseline.md)
 7. [Test Case 12 — Auditoría Lighthouse: post-fetch/API](./test-case-12-lighthouse-post-fetch.md)
 8. [Test Case 13 — Auditoría Lighthouse: post-integración de librería externa](./test-case-13-lighthouse-post-library.md)
+9. [Test Case 14 — Lighthouse posterior a RC6](./test-case-14-lighthouse-post-rc6.md)
+10. [Test Case 15 — Retest responsive posterior a PR #144](./test-case-15-responsive-post-144.md)
 
 ---
 
@@ -403,15 +405,15 @@ Los informes RC22 con Desktop 85 se conservan como antecedente histórico y fuer
 
 ## Issues generadas por las auditorías
 
-| Issue                                                                  | Test case          | Descripción                                                                                                         | Asignación      | Estado                                                  |
-| ---------------------------------------------------------------------- | ------------------ | ------------------------------------------------------------------------------------------------------------------- | --------------- | ------------------------------------------------------- |
-| [#103](https://github.com/keviineze/proyecto-web-peliculas/issues/103) | TC11               | Optimizar tamaño y formato de imágenes para mejorar el LCP                                                          | @GonzaloBarbano | Cerrada; retest público RC24 justifica el cierre        |
-| [#104](https://github.com/keviineze/proyecto-web-peliculas/issues/104) | TC11 / TC12 / TC13 | Corregir layout shifts (CLS 0.71 → 0.713)                                                                           | @GonzaloBarbano | Cerrada; retest público RC24 justifica el cierre        |
-| [#105](https://github.com/keviineze/proyecto-web-peliculas/issues/105) | TC11 / TC12 / TC13 | Eliminar render-blocking requests y reducir CSS/JS sin usar                                                         | @GonzaloBarbano | Cerrada; retest público RC24 justifica el cierre        |
-| [#106](https://github.com/keviineze/proyecto-web-peliculas/issues/106) | TC11 / TC12 / TC13 | Corregir contraste insuficiente entre texto y fondo                                                                 | @GonzaloBarbano | Cerrada; retest público RC24 registra Accessibility 100 |
+| Issue                                                                  | Test case          | Descripción                                                                                                         | Asignación      | Estado                                                                                                                      |
+| ---------------------------------------------------------------------- | ------------------ | ------------------------------------------------------------------------------------------------------------------- | --------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| [#103](https://github.com/keviineze/proyecto-web-peliculas/issues/103) | TC11               | Optimizar tamaño y formato de imágenes para mejorar el LCP                                                          | @GonzaloBarbano | Cerrada; retest público RC24 justifica el cierre                                                                            |
+| [#104](https://github.com/keviineze/proyecto-web-peliculas/issues/104) | TC11 / TC12 / TC13 | Corregir layout shifts (CLS 0.71 → 0.713)                                                                           | @GonzaloBarbano | Cerrada; retest público RC24 justifica el cierre                                                                            |
+| [#105](https://github.com/keviineze/proyecto-web-peliculas/issues/105) | TC11 / TC12 / TC13 | Eliminar render-blocking requests y reducir CSS/JS sin usar                                                         | @GonzaloBarbano | Cerrada; retest público RC24 justifica el cierre                                                                            |
+| [#106](https://github.com/keviineze/proyecto-web-peliculas/issues/106) | TC11 / TC12 / TC13 | Corregir contraste insuficiente entre texto y fondo                                                                 | @GonzaloBarbano | Cerrada; retest público RC24 registra Accessibility 100                                                                     |
 | [#126](https://github.com/keviineze/proyecto-web-peliculas/issues/126) | TC12               | Reducir el JavaScript agregado por la integración de fetch (63 KiB por minificar, 97 KiB sin usar, 2 tareas largas) | @Davidsoria99   | Cerrada; retest público RC24 y [PR #133](https://github.com/keviineze/proyecto-web-peliculas/pull/133) justifican el cierre |
 | [#127](https://github.com/keviineze/proyecto-web-peliculas/issues/127) | TC13               | Hacer no render-blocking el CSS de Toastify (render-blocking 980 → 1.130 ms)                                        | @Davidsoria99   | Cerrada; retest público RC24 y [PR #132](https://github.com/keviineze/proyecto-web-peliculas/pull/132) justifican el cierre |
-| [#102](https://github.com/keviineze/proyecto-web-peliculas/issues/102) | Tarea Tester QA/JS | Issue de trazabilidad del rol (TC11–TC13)                                                                           | @keviineze      | Cerrada en GitHub desde el 2026-11-29                   |
+| [#102](https://github.com/keviineze/proyecto-web-peliculas/issues/102) | Tarea Tester QA/JS | Issue de trazabilidad del rol (TC11–TC13)                                                                           | @keviineze      | Cerrada en GitHub desde el 2026-11-29                                                                                       |
 
 ## Evidencias
 

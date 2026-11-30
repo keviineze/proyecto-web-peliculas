@@ -105,9 +105,8 @@ Usaremos los siguientes emojis durante la revisión:
 
 ---
 
-## 📌 Notas adicionales
+## Correcciones de revisión por IA
 
-- Esta PR **no debe mergearse automáticamente**.
-- El merge hacia `master` solo se realiza con aprobación oficial mediante **LGTM** por parte del docente en GitHub.
-- Lo mergeado en `master` constituye la versión final aprobada del Segundo Parcial.
-- Las auditorías Lighthouse fueron documentadas, incluidas las observaciones pendientes de rendimiento y optimización.
+- **RC11:** revisión completada y trazable en [`docs/04-testing/rc11-ai-review.md`](docs/04-testing/rc11-ai-review.md). Se revisaron las PR [#130](https://github.com/keviineze/proyecto-web-peliculas/pull/130), [#132](https://github.com/keviineze/proyecto-web-peliculas/pull/132), [#133](https://github.com/keviineze/proyecto-web-peliculas/pull/133), [#134](https://github.com/keviineze/proyecto-web-peliculas/pull/134) y [#136](https://github.com/keviineze/proyecto-web-peliculas/pull/136). No quedan afirmaciones de fuentes inaccesibles ni hallazgos pendientes dentro de ese alcance.
+- **RC24/RC25:** retest público vigente con 95 Performance en desktop y mobile, 100 Accessibility, 100 Best Practices y 100 SEO. Desktop 85 queda registrado como histórico RC22, no como resultado final.
+- **RC35/RC36:** retest posterior al merge de [#144](https://github.com/keviineze/proyecto-web-peliculas/pull/144) documentado en 360/768/1024 px y la trazabilidad RC11 se conserva con las referencias reales.
